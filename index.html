@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Turbo Intelligence: engineering cases in turbomachinery, from design point to operating map. Home of The Turbo Intelligence Uploader, the channel's own tool for uploading its videos to YouTube.">
+  <title>The Turbo Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>The Turbo Intelligence</h1>
+      <p class="tagline">Engineering cases in turbomachinery</p>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#uploader">The uploader app</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>The channel</h2>
+      <p>The Turbo Intelligence publishes engineering cases on turbomachinery: compressors, turbines, pumps, fans and
+        the systems they serve. Each case presents a machine, the design question it poses and the solved results that
+        answer it, from the design point to the operating map. Every number shown comes from a solved engineering
+        model or a cited source, and every model is labelled as simplified and illustrative.</p>
+      <p>
+        <a class="button" href="https://www.youtube.com/@TheTurboIntelligence">Watch on YouTube</a>
+        <a class="button" href="https://www.youtube.com/@TheTurboIntelligence?sub_confirmation=1">Follow the channel</a>
+      </p>
+    </section>
+
+    <section id="uploader">
+      <h2>The Turbo Intelligence Uploader</h2>
+      <p><strong>What it is.</strong> The Turbo Intelligence Uploader is a desktop application that the channel's owner
+        runs on their own computer to upload the channel's finished videos to YouTube. It is used only by the owner,
+        only for The Turbo Intelligence channel, and is not offered to anyone else.</p>
+
+      <h3>What it does</h3>
+      <ul>
+        <li>Uploads each finished video and Short to The Turbo Intelligence YouTube channel as a <strong>private
+          draft</strong>, with its title, description and tags.</li>
+        <li>Adds the video's English captions and its thumbnail.</li>
+        <li>Before sending anything, reads the name of the signed-in channel and refuses to upload unless it is
+          The Turbo Intelligence, so a video can never go to the wrong channel.</li>
+      </ul>
+      <p>The owner then reviews each draft in YouTube Studio and publishes it there. The application never publishes,
+        deletes or changes any other video, and it reads no viewer data.</p>
+
+      <h3>Why it asks for access to a Google account</h3>
+      <p>The application uses the YouTube Data API. When the owner signs in with Google, it requests two
+        permissions:</p>
+      <ul>
+        <li><code>youtube.upload</code>: to upload the videos and set their thumbnails;</li>
+        <li><code>youtube.force-ssl</code>: to add the videos' captions, and to read the signed-in channel's name
+          before uploading.</li>
+      </ul>
+      <p>The sign-in is stored only on the owner's computer. No data from Google is sent to any server of ours, sold or
+        shared. The <a href="privacy.html">privacy policy</a> gives the details.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+      <a href="https://www.youtube.com/@TheTurboIntelligence">YouTube channel</a>
+    </div>
+  </footer>
+</body>
+</html>

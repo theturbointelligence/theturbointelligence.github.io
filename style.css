@@ -1,0 +1,61 @@
+/* The Turbo Intelligence: the channel's restrained palette (graphite, steel, one signal-red accent; docs/style.md §7).
+   No web fonts, no scripts. */
+:root {
+  --graphite: #121417;
+  --panel: #1b1f24;
+  --hairline: #3a4148;
+  --steel: #c9d1d9;
+  --secondary: #9aa4ae;
+  --accent: #b3202e;
+  --line: #d9dde2;
+  --paper: #f4f5f7;
+  --ink: #1b1f24;
+  --muted: #5b646d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+header {
+  background: var(--graphite);
+  border-bottom: 2px solid var(--accent);
+  color: #f2f4f6;
+  padding: 2.5rem 1.25rem 2rem;
+}
+header .wrap, main, footer .wrap { max-width: 46rem; margin: 0 auto; }
+header h1 { margin: 0 0 .4rem; font-size: 2rem; font-weight: 300; line-height: 1.2; letter-spacing: .04em; }
+header p { margin: 0; color: var(--secondary); }
+header .tagline { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 600; }
+nav { margin-top: 1.2rem; }
+nav a { color: var(--steel); margin-right: 1.2rem; text-decoration: none; border-bottom: 1px solid var(--hairline); }
+nav a:hover { border-bottom-color: var(--accent); }
+main { padding: 1.5rem 1.25rem 3rem; }
+section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+}
+h2 { color: var(--panel); font-size: 1.3rem; font-weight: 600; margin: 0 0 .6rem; }
+h3 { font-size: 1.02rem; font-weight: 600; margin: 1.2rem 0 .3rem; }
+a { color: #2f3a45; }
+ul { padding-left: 1.3rem; }
+li { margin: .3rem 0; }
+code { background: var(--paper); padding: 0 .3rem; border-radius: 2px; font-size: .92em; overflow-wrap: anywhere; }
+.button {
+  display: inline-block;
+  background: var(--panel);
+  color: #f2f4f6;
+  padding: .55rem 1.1rem;
+  border-radius: 2px;
+  border-left: 3px solid var(--accent);
+  text-decoration: none;
+  margin: .3rem .5rem .3rem 0;
+}
+.button:hover { background: var(--graphite); }
+footer { border-top: 1px solid var(--line); padding: 1.25rem; color: var(--muted); font-size: .92rem; }
+footer a { margin-right: 1rem; }
