@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: `${site.uploader} | ${site.company}` },
   description: `${site.uploader}: what it does and why it asks for access to a Google account.`,
+  alternates: { canonical: "/uploader" },
 };
 
 export default function Uploader() {

@@ -6,7 +6,8 @@ import { LayersStrip } from "@/components/Layers";
 import { Section } from "@/components/Section";
 import { SeekButton, VideoFacade } from "@/components/VideoFacade";
 import { VideoStrip } from "@/components/VideoStrip";
-import { layers, products, solutions } from "@/lib/content";
+import { ArticleList } from "@/components/ArticleList";
+import { articlesFor, layers, products, solutions } from "@/lib/content";
 import { site } from "@/lib/site";
 import { clock, descriptionBlocks, episodes, isoDuration, libraryItems, transcript, watchUrl, type Episode } from "@/lib/videos";
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: e.title,
     description: lead,
+    alternates: { canonical: `/insights/videos/${e.slug}` },
     openGraph: { type: "video.other", title: e.title, description: lead, images: [`/${e.thumbnail}`], videos: [watchUrl(e.youtube_id)] },
   };
 }
@@ -179,6 +181,11 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
           </a>
         </div>
       </section>
+      {articlesFor(`/insights/videos/${e.slug}`).length > 0 && (
+        <Section title="Written up">
+          <ArticleList items={articlesFor(`/insights/videos/${e.slug}`)} />
+        </Section>
+      )}
       <VideoStrip items={related} title="More engineering videos" />
     </>
   );

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 const doc = page("about");
 
-export const metadata: Metadata = { title: doc.front.title, description: doc.front.description };
+export const metadata: Metadata = { title: doc.front.title, description: doc.front.description, alternates: { canonical: "/about" } };
 
 export default async function About() {
   return (

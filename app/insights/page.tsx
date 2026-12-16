@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 const doc = page("insights");
 
-export const metadata: Metadata = { title: doc.front.title, description: doc.front.description };
+export const metadata: Metadata = { title: doc.front.title, description: doc.front.description, alternates: { canonical: "/insights" } };
 
 // Insights: the company's channel in its own look and voice (WSD25, WSD29), the video library and the articles.
 export default async function Insights() {

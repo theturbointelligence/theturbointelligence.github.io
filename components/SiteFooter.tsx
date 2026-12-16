@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ConsentSettings } from "@/components/Consent";
+import { services } from "@/lib/services";
 import { demo, legal, nav, site } from "@/lib/site";
 
 // The footer names the company, its platform and its partner (WSD28, WSD31), and keeps the uploader's legal pages a
@@ -35,6 +37,7 @@ export function SiteFooter() {
           <a href={legal.privacy} className="hover:text-paper">Privacy policy</a>
           <a href={legal.terms} className="hover:text-paper">Terms of service</a>
           <a href={legal.uploader} className="hover:text-paper">{site.uploader}</a>
+          {services.ga4 && <ConsentSettings />}
         </nav>
       </div>
     </footer>

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Consent } from "@/components/Consent";
 import { OrgJsonLd } from "@/components/OrgJsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
+import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteFooter />
         <OrgJsonLd />
+        {services.ga4 && <Consent id={services.ga4} />}
       </body>
     </html>
   );

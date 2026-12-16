@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// The demo requests (atx-website-plan.md WSD10): anyone may create one with the form's fields and nothing else; no
+// one may read, change or delete one through the client. The owner reads them in the Firebase console, and the
+// notifying function with the Admin SDK, which these rules don't bind. App Check is enforced for Firestore in the
+// console, so only the site's pages reach this at all. Keep the fields in step with functions/request.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /demoRequests/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'organisation', 'email', 'interest', 'message', 'page', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'organisation', 'email', 'interest', 'createdAt'])
+        && text('name', 1, 120) && text('organisation', 1, 160) && text('email', 3, 200)
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.interest in ['atx', 'optipro', 'ffs', 'other']
+        && optional('message', 4000) && optional('page', 200)
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function text(field, min, max) {
+      return request.resource.data[field] is string && request.resource.data[field].size() >= min
+        && request.resource.data[field].size() <= max;
+    }
+    function optional(field, max) {
+      return !(field in request.resource.data) || (request.resource.data[field] is string
+        && request.resource.data[field].size() <= max);
+    }
+  }
+}
