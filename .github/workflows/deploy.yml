@@ -1,0 +1,63 @@
+# Build and publish the site to GitHub Pages (atx-website-plan.md WSD13): on a push to main, every day (to refresh the
+# video library from the channel's feed, WSD9) and by hand. It runs only once Pages' source is "GitHub Actions"
+# (Settings > Pages), which the owner switches at launch (WSD15).
+#
+# The owner's services are repository variables (Settings > Secrets and variables > Actions > Variables), all public
+# by design; with one unset, that part of the site stays off (lib/services.ts):
+#   FIREBASE_CONFIG  the Firebase web app's configuration, as JSON
+#   APPCHECK_KEY     the reCAPTCHA Enterprise site key App Check uses
+#   GA4_ID           the GA4 measurement id (G-...)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_FIREBASE_CONFIG: ${{ vars.FIREBASE_CONFIG }}
+      NEXT_PUBLIC_APPCHECK_KEY: ${{ vars.APPCHECK_KEY }}
+      NEXT_PUBLIC_GA4_ID: ${{ vars.GA4_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # the channel's public videos at this moment; a feed that can't be read keeps the committed list
+      - run: npm run fetch-videos
+      - run: npm run build
+      # Chrome is on GitHub's Ubuntu runners, so Playwright needs no browser download
+      - run: npx playwright test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { embedUrl, watchUrl } from "@/lib/youtube";
 
 // A click-to-load player (atx-website-plan.md WSD9): the page shows a local poster and asks nothing of YouTube until
@@ -32,7 +33,10 @@ export function VideoFacade({ id, title, poster, vertical = false, priority = fa
       if (target !== id) return;
       box.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       const win = frame.current?.contentWindow;
-      if (!win) return setStart(t);
+      if (!win) {
+        track("video_play", { video_id: id, start: t });
+        return setStart(t);
+      }
       for (const [func, args] of [["seekTo", [t, true]], ["playVideo", []]] as const) {
         win.postMessage(JSON.stringify({ event: "command", func, args }), "*");
       }
@@ -52,7 +56,7 @@ export function VideoFacade({ id, title, poster, vertical = false, priority = fa
         data-seeked={start ?? undefined}
       >
         {start === null ? (
-          <button type="button" onClick={() => setStart(0)} className="group absolute inset-0 h-full w-full" aria-label={`Play: ${title}`}>
+          <button type="button" onClick={() => { track("video_play", { video_id: id }); setStart(0); }} className="group absolute inset-0 h-full w-full" aria-label={`Play: ${title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a local poster, so nothing is asked of YouTube (WSD9) */}
             <img src={`/${poster}`} alt="" loading={priority ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
             <span className="absolute inset-0 grid place-items-center bg-black/10 transition group-hover:bg-black/25">

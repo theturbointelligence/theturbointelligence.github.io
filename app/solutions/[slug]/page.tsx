@@ -23,7 +23,7 @@ function find(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = find((await params).slug);
-  return { title: p.front.title, description: p.front.description };
+  return { title: p.front.title, description: p.front.description, alternates: { canonical: `/solutions/${p.slug}` } };
 }
 
 // A solution page: the engineering problem, how the platform solves it, the layers it uses (WSD30).

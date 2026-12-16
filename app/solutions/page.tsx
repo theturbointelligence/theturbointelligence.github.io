@@ -8,7 +8,7 @@ import { layers, page, solutions } from "@/lib/content";
 
 const doc = page("solutions");
 
-export const metadata: Metadata = { title: doc.front.title, description: doc.front.description };
+export const metadata: Metadata = { title: doc.front.title, description: doc.front.description, alternates: { canonical: "/solutions" } };
 
 export default function Solutions() {
   return (

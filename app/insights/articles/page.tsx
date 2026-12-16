@@ -6,7 +6,7 @@ import { page } from "@/lib/content";
 
 const doc = page("articles");
 
-export const metadata: Metadata = { title: doc.front.title, description: doc.front.description };
+export const metadata: Metadata = { title: doc.front.title, description: doc.front.description, alternates: { canonical: "/insights/articles" } };
 
 // Articles and case studies (WSP6), each tied to its video, products and solutions.
 export default async function Articles() {

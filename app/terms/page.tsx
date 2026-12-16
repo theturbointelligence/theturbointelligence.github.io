@@ -4,7 +4,7 @@ import { legal } from "@/lib/content";
 import { site } from "@/lib/site";
 
 // Served as terms.html, the address Google's OAuth Branding page uses; the text is the one Google reviewed (WSD17).
-export const metadata: Metadata = { title: { absolute: `Terms of service | ${site.company}` }, description: `Terms of service of ${site.company} and ${site.uploader}.` };
+export const metadata: Metadata = { title: { absolute: `Terms of service | ${site.company}` }, description: `Terms of service of ${site.company} and ${site.uploader}.`, alternates: { canonical: "/terms.html" } };
 
 export default function Terms() {
   return (

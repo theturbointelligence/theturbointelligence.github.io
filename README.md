@@ -20,6 +20,8 @@ decisions cited in the code (WSD1, WSD4, ...) are those of the site's design and
 | `content/legal/` | The uploader's privacy policy, terms and description (its own page, `/uploader`), kept for Google's review (WSD17) |
 | `content/videos/` | `videos.json`, the channel's public videos (written by `npm run fetch-videos`), and `meta.yaml`, each video's category, featured flag and pages (WSD9) |
 | `content/episodes/<slug>/` | A video's page, written by `npm run import-episode` from its upload package: metadata, transcript, its numbers as claims, and `youtube-links.txt` to paste on YouTube (WSD22-WSD24) |
+| `firebase/` | The demo request's back end: the Firestore rules, the function that mails a notice, and `functions/request.js`, the form's fields that the page, the function and the rules share (WSD10) |
+| `.github/workflows/deploy.yml` | Checks, builds and publishes the site to Pages; daily, it refreshes the video library (WSD13) |
 | `brand/` | The company's logo and the channel's video watermark, as the owner gave them ([brand/README.md](brand/README.md)) |
 | `app/` | The routes, one folder per page; `components/` holds the parts they share, `lib/` the loaders and checks |
 | `public/` | Files served as they are: `brand/` (the logo's web copies) and `media/` (cleared pictures and models) |
@@ -74,7 +76,27 @@ in the repo or the export, and prints the file and line.
 
 ## Publishing
 
-Pushing `main` publishes the site, so it is the owner's act (WSD15). Until the GitHub Actions deploy replaces it
-(WSP5), Pages serves `main`'s root as it is: the root `index.html`, `privacy.html`, `terms.html` and `style.css` are
-still the live site and stay untouched, so the uploader's pages that Google reviews never break. WSP5 switches Pages
-to the workflow, which builds `out/` and serves it at the same addresses.
+Pushing `main` publishes the site, so it is the owner's act (WSD15). Until the switch below, Pages serves `main`'s
+root as it is: the root `index.html`, `privacy.html`, `terms.html` and `style.css` are still the live site and stay
+untouched, so the uploader's pages that Google reviews never break.
+
+`.github/workflows/deploy.yml` checks, fetches the videos, builds and tests, and publishes `out/` on every push to
+`main`, once a day (to refresh the video library) and by hand. To launch, in this order:
+
+1. **The demo request** (optional at launch; without it the form says it isn't connected). In a Firebase project:
+   create Cloud Firestore; register a web app; turn on App Check with reCAPTCHA Enterprise for the site's address and
+   enforce it for Firestore; install the "Trigger Email from Firestore" extension with the SMTP account mail should
+   go out through (collection `mail`). Then, from `firebase/` with the Firebase CLI (`npx firebase-tools`):
+   `firebase deploy --only firestore:rules,functions` (it asks for `NOTIFY_TO`, the address requests are mailed to;
+   that address stays out of this repository).
+2. **Analytics** (optional): a GA4 property with a web stream for the site's address.
+3. **The repository's variables** (Settings > Secrets and variables > Actions > Variables): `FIREBASE_CONFIG` (the web
+   app's configuration as JSON), `APPCHECK_KEY`, `GA4_ID`. The privacy policy's website section names only what is
+   set.
+4. **Pages' source**: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+5. **Push `main`.** The workflow's run publishes within a few minutes; `/privacy.html` and `/terms.html` keep their
+   addresses.
+6. **Google's OAuth Branding page**: set the application home page to `https://theturbointelligence.github.io/uploader`.
+
+The Firestore rules' tests run on the emulator (needs Java 21 or later):
+`cd firebase && npx firebase-tools emulators:exec --only firestore "cd .. && npx vitest run firebase/tests"`.

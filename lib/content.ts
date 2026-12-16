@@ -93,8 +93,13 @@ export function layers(): Layer[] {
   return z.array(layerSchema).length(4).parse(data);
 }
 
-export function legal(name: "privacy" | "terms" | "uploader"): string {
-  return readFileSync(path.join(CONTENT, "legal", `${name}.html`), "utf8");
+export function legal(name: "privacy" | "terms" | "uploader", on: { form: boolean; analytics: boolean } = { form: false, analytics: false }): string {
+  const html = readFileSync(path.join(CONTENT, "legal", `${name}.html`), "utf8");
+  if (name !== "privacy") return html;
+  // the website section says what this build has switched on and nothing more (WSD10, WSD11)
+  const part = (p: string) => readFileSync(path.join(CONTENT, "legal", `website-${p}.html`), "utf8");
+  const website = [part("base"), on.form ? part("form") : "", on.analytics ? part("analytics") : ""].join("      ");
+  return html.replace(/<!-- website:[^>]*-->/, website.trim());
 }
 
 /** Every content file, for the checks: Markdown, MDX and YAML under content/. */

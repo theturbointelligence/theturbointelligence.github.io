@@ -10,7 +10,7 @@ import { episodes, libraryItems } from "@/lib/videos";
 
 const doc = page("videos");
 
-export const metadata: Metadata = { title: doc.front.title, description: doc.front.description };
+export const metadata: Metadata = { title: doc.front.title, description: doc.front.description, alternates: { canonical: "/insights/videos" } };
 
 // The video library (WSD9): the channel's public videos from the feed at build, categories and search in the
 // browser, the Shorts as a vertical row linking to their long-form pages (WSD25).

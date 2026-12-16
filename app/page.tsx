@@ -15,7 +15,7 @@ import { libraryItems } from "@/lib/videos";
 const home = page("home");
 const still = media().get("impeller-still")!;
 
-export const metadata: Metadata = { title: { absolute: home.front.title }, description: home.front.description };
+export const metadata: Metadata = { title: { absolute: home.front.title }, description: home.front.description, alternates: { canonical: "/" } };
 
 // Home: the platform first (WSD30), then its layers, applications, solutions, the channel and the call to action
 // (draft §5). The uploader's description is on its own page, /uploader, not here (the owner, 2026-12-15).

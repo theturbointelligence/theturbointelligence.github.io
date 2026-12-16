@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: e.title,
     description: lead,
+    alternates: { canonical: `/insights/videos/${e.slug}` },
     openGraph: { type: "video.other", title: e.title, description: lead, images: [`/${e.thumbnail}`], videos: [watchUrl(e.youtube_id)] },
   };
 }

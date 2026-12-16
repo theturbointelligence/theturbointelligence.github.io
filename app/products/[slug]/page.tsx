@@ -7,6 +7,7 @@ import { Mdx } from "@/components/Mdx";
 import { Section } from "@/components/Section";
 import { VideoStrip } from "@/components/VideoStrip";
 import { layers, products } from "@/lib/content";
+import { site } from "@/lib/site";
 import { videosFor } from "@/lib/videos";
 
 export const dynamicParams = false;
@@ -23,14 +24,25 @@ function find(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = find((await params).slug);
-  return { title: p.front.title, description: p.front.description };
+  return { title: p.front.title, description: p.front.description, alternates: { canonical: `/products/${p.slug}` } };
 }
 
 // A product page: what it does on the platform, the layers it uses (WSD30) and that it computes with TurboTides (WSD5).
 export default async function Product({ params }: { params: Promise<{ slug: string }> }) {
   const p = find((await params).slug);
+  // SoftwareApplication per product (WSD12)
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: p.front.name,
+    description: p.front.summary,
+    applicationCategory: "EngineeringApplication",
+    url: `${site.url}/products/${p.slug}`,
+    publisher: { "@type": "Organization", name: site.company, url: site.url },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <PageHeader eyebrow="Application" title={p.front.name} lead={p.front.summary} />
       <div className="wrap pt-6">
         <LayersStrip layers={layers()} used={p.front.layers} />
