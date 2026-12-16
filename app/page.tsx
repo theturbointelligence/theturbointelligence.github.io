@@ -1,25 +1,37 @@
 import type { Metadata } from "next";
 import { LinkCard } from "@/components/Card";
 import { CTA } from "@/components/CTA";
+import { media } from "@/components/Figure";
 import { Hero } from "@/components/Hero";
 import { LayersDiagram } from "@/components/Layers";
-import { LegalHtml } from "@/components/LegalHtml";
 import { Mdx } from "@/components/Mdx";
 import { Section } from "@/components/Section";
-import { layers, legal, page, products, solutions } from "@/lib/content";
+import { layers, page, products, solutions } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const home = page("home");
+const still = media().get("impeller-still")!;
 
 export const metadata: Metadata = { title: { absolute: home.front.title }, description: home.front.description };
 
 // Home: the platform first (WSD30), then its layers, applications, solutions, the channel and the call to action
-// (draft §5); the uploader's section stays on this page, low, where Google's review reads it (WSD17).
+// (draft §5). The uploader's description is on its own page, /uploader, not here (the owner, 2026-12-15).
 export default async function Home() {
   const s = home.front.sections;
   return (
     <>
-      <Hero eyebrow={home.front.eyebrow} headline={home.front.headline ?? home.front.title} lead={home.front.lead} actions={home.front.actions} />
+      <Hero eyebrow={home.front.eyebrow} headline={home.front.headline ?? home.front.title} lead={home.front.lead} actions={home.front.actions}>
+        <a href="/platform#machine" className="block" aria-label="Turn a machine from ATX in 3D, on the Platform page">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves the still as it is (WSD2) */}
+          <img src={`/${still.file}`} alt={still.alt} width={1600} height={1000} className="w-full rounded-lg border border-viewer-line" fetchPriority="high" />
+        </a>
+      </Hero>
+      <section className="border-b border-line bg-paper" aria-label={site.company}>
+        <div className="wrap flex flex-col gap-1 py-6 text-sm md:flex-row md:items-baseline md:gap-6">
+          <p className="font-medium text-navy" data-intro>{site.intro}</p>
+          <p className="text-muted" data-mission>{site.mission}</p>
+        </div>
+      </section>
       <Section eyebrow={site.platform} title={s.layers?.title} lead={s.layers?.lead}>
         <LayersDiagram layers={layers()} />
       </Section>
@@ -58,9 +70,6 @@ export default async function Home() {
         </Section>
       )}
       <CTA title={s.cta?.title ?? "Request a demonstration"} lead={s.cta?.lead} />
-      <Section tone="mist">
-        <LegalHtml html={legal("uploader")} />
-      </Section>
     </>
   );
 }

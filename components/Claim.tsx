@@ -15,7 +15,7 @@ export function Claim({ id, show = "value" }: { id: string; show?: "value" | "te
   if (!c) throw new Error(`claim "${id}" is not in claims.yaml`);
   const words = show === "value" && c.value ? c.value : c.text;
   return (
-    <span className="claim" data-claim={c.id} title={`${STATE[c.source.state]} in ATX, ${c.date}`}>
+    <span className={show === "text" ? "claim-text" : "claim"} data-claim={c.id} title={`${STATE[c.source.state]} in ATX, ${c.date}`}>
       {words}
     </span>
   );

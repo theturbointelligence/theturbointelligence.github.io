@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { LinkCard } from "@/components/Card";
 import { PageHeader } from "@/components/Hero";
+import { LayersStrip } from "@/components/Layers";
 import { Mdx } from "@/components/Mdx";
 import { Section } from "@/components/Section";
-import { page } from "@/lib/content";
+import { layers, page } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const doc = page("insights");
@@ -16,6 +17,11 @@ export default async function Insights() {
   return (
     <>
       <PageHeader eyebrow={doc.front.eyebrow} title={doc.front.headline ?? doc.front.title} lead={doc.front.lead} />
+      {doc.front.layers.length > 0 && (
+        <div className="wrap pt-6">
+          <LayersStrip layers={layers()} used={doc.front.layers} />
+        </div>
+      )}
       <section className="bg-channel-graphite text-channel-steel">
         <div className="wrap py-12">
           <p className="eyebrow">{site.channel.name}</p>

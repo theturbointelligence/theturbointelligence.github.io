@@ -12,7 +12,7 @@ import type { Finding } from "./claims";
 
 export const mediaSchema = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
-  file: z.string().regex(/^media\//), // under public/
+  file: z.string().regex(/^(media|models)\//), // under public/: pictures in media/, 3D models in models/ (WSD20)
   source: z.string().min(1),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   cleared: z.boolean(),
@@ -32,7 +32,7 @@ export function loadMedia(file = path.join(CONTENT, "media.yaml")): Map<string, 
   return map;
 }
 
-/** The media ids content refers to: <Figure id="..."/>, <MachineViewer model="..." still="..."/>, image: in front matter. */
+/** The media ids content refers to: <Figure id="..."/>, <MachineViewer model="..." still="..."/>, image: and gallery: [...] in front matter. */
 export function mediaRefs(text: string): { line: number; id: string }[] {
   const out: { line: number; id: string }[] = [];
   text.split("\n").forEach((ln, i) => {
@@ -41,6 +41,8 @@ export function mediaRefs(text: string): { line: number; id: string }[] {
     }
     const fm = ln.match(/^image:\s*["']?([a-z0-9-]+)["']?\s*$/);
     if (fm) out.push({ line: i + 1, id: fm[1] });
+    const gallery = ln.match(/^gallery:\s*\[([^\]]*)\]\s*$/);
+    if (gallery) for (const id of gallery[1].split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean)) out.push({ line: i + 1, id });
   });
   return out;
 }
@@ -79,8 +81,10 @@ export function checkMedia(contentRoot = CONTENT, publicRoot = path.join(process
     }
   }
   const listed = new Set([...media.values()].map((m) => path.resolve(publicRoot, m.file)));
-  for (const f of filesUnder(path.join(publicRoot, "media"))) {
-    if (!listed.has(path.resolve(f))) findings.push({ file: path.relative(process.cwd(), f), line: 0, message: "a file in public/media that media.yaml doesn't list" });
+  for (const dir of ["media", "models"]) {
+    for (const f of filesUnder(path.join(publicRoot, dir))) {
+      if (!listed.has(path.resolve(f))) findings.push({ file: path.relative(process.cwd(), f), line: 0, message: `a file in public/${dir} that media.yaml doesn't list` });
+    }
   }
   return findings;
 }

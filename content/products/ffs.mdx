@@ -1,10 +1,28 @@
 ---
 title: FFS
 name: FFS
-description: FFS on the platform - the copy is written in WSP2.
+description: FFS, flow and thermal networks and cycles on the AI-native turbo design digital platform, solved by TurboTides' network solver.
 order: 3
-summary: The copy is written in WSP2.
-layers: [simulation,design]
+summary: "Flow and thermal networks: cycles and systems built in ATX and solved by TurboTides' network solver, down to the machines inside them."
+layers: [simulation, design, agentic]
+gallery: [ffs-turbofan-network, ffs-templates, ffs-component-edit, ffs-pump-valve]
+sources:
+  - docs/designs/ffs/ffs-exposure-plan.md
+  - docs/designs/ffs/ffs-default-cycles-plan.md
+  - docs/guides/jetliner-turbofan-design-point-demo.md
+  - docs/ATX-Jetliner-Turbofan.pptx
+  - docs/ATX-Cycle-to-Optimized-Compressor.pptx
 ---
 
-The copy for FFS is written in WSP2.
+<Claim id="ffs-layer" show="text" />
+
+## Networks and cycles
+
+- <Claim id="ffs-defaults" show="text" />
+- <Claim id="ffs-turbofan" show="text" />
+- <Claim id="ffs-to-machine" show="text" />
+
+Networks are built, changed and solved with ATX's commands, so each change is journaled and undoable and the AI
+Turbo Engineer can do the same work, asking before it solves.
+
+Related solution: [thermal and flow networks](/solutions/thermal-and-flow-networks).

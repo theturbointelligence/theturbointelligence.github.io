@@ -1,6 +1,85 @@
 ---
 title: Platform
-description: Platform - the copy is written in WSP2.
+description: ATX, the AI-native turbo design digital platform - physics-based simulation with TurboTides, engineering design in ATX, engineering intelligence in DIS and agentic AI in the AI Turbo Engineer.
+eyebrow: The platform
+headline: The AI-native turbo design digital platform
+lead: "ATX takes a turbomachine from understanding it - a CAD file, a requirement, a proven design - to an optimal version of it. Four layers do the work, and the engineer decides at every step."
+sources:
+  - README.md
+  - docs/ATX-Intro-and-Status.pptx
+  - docs/ATX-Internal-Demo.pptx
+  - docs/ATX-AI-Turbo-Engineer-How-It-Works.pptx
+  - docs/DIS-How-It-Works.pptx
+  - docs/designs/platform/ai-native-step-plan.md
+  - docs/designs/platform/engineering-commands-plan.md
+  - docs/designs/dis/dis-plan.md
+sections:
+  layers: { title: "Four layers, one workflow", lead: "The agent proposes, TurboTides computes, the engineer decides." }
+  cta: { title: See the platform on your machine }
 ---
 
-The copy for this page is written in WSP2.
+## How the layers work together
+
+<Claim id="atx-what" show="text" /> <Claim id="tt-computes" show="text" />
+
+ATX is the design environment: one 3D viewport in the browser, the workflow from a CAD file or a requirement to an
+optimised design, and the history of everything done to it. <Claim id="commands-journaled" show="text" /> The same
+commands reach the engineer's page, Python scripts, the AI Turbo Engineer and any MCP client.
+
+<Claim id="cites-trust" show="text" />
+
+## Agentic AI: the AI Turbo Engineer
+
+<Claim id="agent-in-atx" show="text" /> It plans, runs and explains the workflow, and the engineer sees each step it
+takes and can undo it.
+
+- <Claim id="ai-never-computes" show="text" />
+- <Claim id="approval" show="text" />
+- <Claim id="plan-mode" show="text" />
+- <Claim id="sub-agents" show="text" />
+- <Claim id="next-step" show="text" />
+
+<div id="dis">
+
+## Engineering intelligence: DIS
+
+DIS is the platform's engineering memory. <Claim id="dis-memory" show="text" /> <Claim id="dis-library" show="text" /> <Claim id="dis-cfd" show="text" /> <Claim id="dis-local" show="text" />
+
+</div>
+
+<Figure id="dis-knowledge-graph" caption="DIS's knowledge graph: the parameters an engineer changes, the phenomena they act through, the quantities that result." />
+
+## Physics-based simulation, with TurboTides
+
+The platform is developed in collaboration with TurboTides, whose engine computes its geometry, meshing, CFD,
+structural analysis, flow and thermal networks and optimisers. <Claim id="cfd-chain" show="text" /> <Claim id="detection-deterministic" show="text" /> <Claim id="optimisers" show="text" />
+
+<div id="machine">
+
+## A machine from ATX, in your browser
+
+</div>
+
+<MachineViewer model="impeller-model" still="impeller-still" label="A test impeller, as ATX holds it: drag to turn it, slide to section it through its axis." />
+
+## Technology vision
+
+What the AI-native platform does today, and what comes next. Each step is labelled with where it stands.
+
+<Vision>
+  <Step claim="agent-in-atx" />
+  <Step claim="sub-agents" />
+  <Step claim="dis-memory" />
+  <Step claim="mcp-tools" />
+  <Step claim="vision-axial-meanline" />
+  <Step claim="vision-turbine-auto" />
+  <Step claim="vision-hybrid-cfd" />
+  <Step claim="vision-sub-agents-next" />
+  <Step claim="vision-global-search" />
+</Vision>
+
+## Integrations and APIs
+
+- **MCP:** <Claim id="mcp-tools" show="text" />
+- **Python:** <Claim id="atx-script" show="text" />
+- **Plugins:** <Claim id="plugins" show="text" /> OptiPro and AeroTides are built this way.

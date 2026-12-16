@@ -141,8 +141,12 @@
   .prose-site strong {
     font-weight: 650;
   }
+  /* A figure from the claims list stands out; a statement from it reads as prose, its source on hover (WSD4). */
   .claim {
     font-weight: 650;
     color: var(--color-navy);
+  }
+  .claim-text {
+    font-weight: inherit;
   }
 }
