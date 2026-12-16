@@ -35,6 +35,10 @@ decisions cited in the code (WSD1, WSD4, ...) are those of the site's design and
   `<Vision>`.
 - **A picture:** put it under `public/media/`, add it to `content/media.yaml` with `cleared: true` once the owner has
   cleared it, and show it with `<Figure id="..." />`.
+- **An article or case study:** a `.mdx` in `content/articles/` with `title`, `description`, `date`, `summary`,
+  `kind` (`article` or `case-study`), `video` (an imported episode's slug), `products`, `solutions` and `layers`. Its
+  numbers are claims, usually the episode's own (`<Claim id="<slug>-pr" />`); `<Video episode="<slug>" />` puts the
+  video in the text. It links its video, products and solutions, and they list it. Case studies name no customer.
 - **Never** put an email address, an internal address or port, or a key in the repo. The build checks for them.
 
 ## Videos

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products, solutions } from "@/lib/content";
+import { articles, products, solutions } from "@/lib/content";
 import { legal as legalPaths, site } from "@/lib/site";
 import { episodes } from "@/lib/videos";
 
@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insights/videos",
     ...episodes().map((e) => `/insights/videos/${e.slug}`),
     "/insights/articles",
+    ...articles().map((a) => `/insights/articles/${a.slug}`),
     "/about",
     "/contact",
     legalPaths.uploader,

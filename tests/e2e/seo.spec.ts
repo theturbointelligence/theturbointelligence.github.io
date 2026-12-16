@@ -27,7 +27,7 @@ test("every page names its canonical address and has the Open Graph card", async
   for (const p of pages()) {
     await page.goto(p);
     await expect(page.locator('link[rel="canonical"]'), p).toHaveAttribute("href", p === "/" ? SITE : `${SITE}${p}`);
-    await expect(page.locator('meta[property="og:image"]').first(), p).toHaveAttribute("content", /opengraph-image/);
+    await expect(page.locator('meta[property="og:image"]').first(), p).toHaveAttribute("content", /^https:\/\/theturbointelligence\.github\.io\/.+\.(png|webp|jpg)/);
   }
 });
 

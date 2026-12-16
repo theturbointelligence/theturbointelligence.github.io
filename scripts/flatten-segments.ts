@@ -35,8 +35,10 @@ function walk(dir: string) {
 
 if (existsSync(OUT)) walk(OUT);
 
-// The video route's placeholder, made only while no episode is public (app/insights/videos/[slug]/page.tsx): a
+// The video and article routes' placeholders, made only while there is none (app/insights/*/[slug]/page.tsx): a
 // static export needs one page per dynamic route, but the site serves none for it.
-const none = path.join(OUT, "insights", "videos", "_none");
-for (const f of [`${none}.html`, `${none}.txt`, none]) if (existsSync(f)) rmSync(f, { recursive: true, force: true });
+for (const route of ["videos", "articles"]) {
+  const none = path.join(OUT, "insights", route, "_none");
+  for (const f of [`${none}.html`, `${none}.txt`, none]) if (existsSync(f)) rmSync(f, { recursive: true, force: true });
+}
 console.log(`segments: ${written} flat name${written === 1 ? "" : "s"} written`);

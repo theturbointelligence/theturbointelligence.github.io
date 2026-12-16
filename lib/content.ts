@@ -45,6 +45,22 @@ export const productSchema = z.object({
 
 export const solutionSchema = productSchema;
 
+// An article or a case study (WSD3, WSP6): tied to the video it writes up, the products and solutions it shows, and
+// the layers it used; its numbers are claims, usually the episode's own (content/episodes/<slug>/claims.yaml). Case
+// studies name no customer unless the owner says so (WSD27).
+export const articleSchema = z.object({
+  ...base,
+  kind: z.enum(["article", "case-study"]).default("article"),
+  // gray-matter reads a bare date as a Date
+  date: z.preprocess((d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)),
+  summary: z.string(),
+  video: z.string().optional(), // an episode's slug
+  products: z.array(z.string()).default([]),
+  solutions: z.array(z.string()).default([]),
+  layers: z.array(layerId).default([]),
+  image: z.string().optional(), // a media.yaml id or a path under public/ for the card
+});
+
 export const layerSchema = z.object({
   id: layerId,
   name: z.string(),
@@ -55,6 +71,7 @@ export const layerSchema = z.object({
 export type Page = z.infer<typeof pageSchema>;
 export type Product = z.infer<typeof productSchema>;
 export type Layer = z.infer<typeof layerSchema>;
+export type Article = z.infer<typeof articleSchema>;
 
 export type Doc<T> = { slug: string; file: string; front: T; body: string };
 
@@ -86,6 +103,17 @@ export function products(): Doc<Product>[] {
 
 export function solutions(): Doc<Product>[] {
   return collection("solutions", solutionSchema).sort((a, b) => a.front.order - b.front.order);
+}
+
+export function articles(): Doc<Article>[] {
+  return collection("articles", articleSchema).sort((a, b) => b.front.date.localeCompare(a.front.date));
+}
+
+/** The articles that name a page: a product, a solution or a video, by its path. */
+export function articlesFor(pagePath: string): Doc<Article>[] {
+  return articles().filter((a) =>
+    [...a.front.products.map((p) => `/products/${p}`), ...a.front.solutions.map((s) => `/solutions/${s}`), a.front.video && `/insights/videos/${a.front.video}`].includes(pagePath),
+  );
 }
 
 export function layers(): Layer[] {

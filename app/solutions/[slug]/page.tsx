@@ -6,7 +6,8 @@ import { LayersStrip } from "@/components/Layers";
 import { Mdx } from "@/components/Mdx";
 import { Section } from "@/components/Section";
 import { VideoStrip } from "@/components/VideoStrip";
-import { layers, solutions } from "@/lib/content";
+import { ArticleList } from "@/components/ArticleList";
+import { articlesFor, layers, solutions } from "@/lib/content";
 import { videosFor } from "@/lib/videos";
 
 export const dynamicParams = false;
@@ -40,6 +41,11 @@ export default async function Solution({ params }: { params: Promise<{ slug: str
       </Section>
       <Gallery ids={p.front.gallery} />
       <VideoStrip items={videosFor(`/solutions/${p.slug}`)} title="Videos" tone="mist" />
+      {articlesFor(`/solutions/${p.slug}`).length > 0 && (
+        <Section title="Articles">
+          <ArticleList items={articlesFor(`/solutions/${p.slug}`)} />
+        </Section>
+      )}
       <CTA title={`See ${p.front.name} on your machine`} />
     </>
   );
