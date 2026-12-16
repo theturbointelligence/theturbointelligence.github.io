@@ -18,7 +18,7 @@ export const site = {
   // The demo request's Formspree form (the owner, 2026-12-15, in place of WSD10's Firebase): Formspree mails each
   // request to the company's address, which is set in Formspree's dashboard and never in this repository. The id is
   // public by design: it is in every page that has the form.
-  formspree: "",
+  formspree: "mbgykreo",
   // The company's introduction and mission, written once so About, Home, the footer and the Organization data read
   // the same (WSD28).
   intro:
