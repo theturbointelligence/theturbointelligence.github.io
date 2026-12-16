@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { CTA } from "@/components/CTA";
+import { PageHeader } from "@/components/Hero";
+import { LayersStrip } from "@/components/Layers";
+import { Mdx } from "@/components/Mdx";
+import { Section } from "@/components/Section";
+import { layers, solutions } from "@/lib/content";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return solutions().map((p) => ({ slug: p.slug }));
+}
+
+function find(slug: string) {
+  const p = solutions().find((x) => x.slug === slug);
+  if (!p) throw new Error(`no solution "${slug}"`);
+  return p;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = find((await params).slug);
+  return { title: p.front.title, description: p.front.description };
+}
+
+// A solution page: the engineering problem, how the platform solves it, the layers it uses (WSD30).
+export default async function Solution({ params }: { params: Promise<{ slug: string }> }) {
+  const p = find((await params).slug);
+  return (
+    <>
+      <PageHeader eyebrow="Solution" title={p.front.name} lead={p.front.summary} />
+      <div className="wrap pt-6">
+        <LayersStrip layers={layers()} used={p.front.layers} />
+      </div>
+      <Section>
+        <Mdx source={p.body} />
+      </Section>
+      <CTA title={`See ${p.front.name} on your machine`} />
+    </>
+  );
+}
