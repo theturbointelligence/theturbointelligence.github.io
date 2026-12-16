@@ -1,10 +1,30 @@
 ---
 title: Turbomachinery design
 name: Turbomachinery design
-description: Turbomachinery design on the platform - the copy is written in WSP2.
+description: Centrifugal and axial compressors, turbines, pumps and fans designed on the AI-native turbo design digital platform, from a requirement or a CAD file.
 order: 1
-summary: The copy is written in WSP2.
-layers: [simulation, design]
+summary: "Centrifugal and axial compressors, turbines, pumps and fans: from a requirement or a CAD file to a design, its geometry and its checks."
+layers: [simulation, design, agentic]
+gallery: [sol-axial-compressor, atx-design-wizard, sol-water-pump, atx-cad-deviation]
+sources:
+  - docs/designs/design-modes/default-designs-plan.md
+  - docs/designs/design-modes/axial-compressor-phi-psi-plan.md
+  - docs/designs/design-modes/axial-turbine-stage-stack-plan.md
+  - docs/designs/cad-import/cad-import-pipeline-plan.md
+  - docs/guides/ai-turbo-engineer-scenarios.md
 ---
 
-The copy for Turbomachinery design is written in WSP2.
+**The problem.** A turbomachine is designed through a chain of tools - meanline, geometry, through-flow, CFD,
+structures - and the engineer carries the design between them.
+
+**On the platform.** ATX holds the whole chain on one design, with TurboTides computing each step.
+
+- <Claim id="defaults" show="text" />
+- <Claim id="axial-compressor" show="text" />
+- <Claim id="axial-turbine" show="text" />
+- <Claim id="machines-scenarios" show="text" />
+- <Claim id="cad-detect" show="text" /> <Claim id="cad-rebuild" show="text" />
+- <Claim id="fea" show="text" /> <Claim id="life" show="text" />
+- <Claim id="rotordynamics" show="text" />
+
+Products: [ATX](/products/atx), [OptiPro](/products/optipro).

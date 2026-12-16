@@ -1,2 +1,217 @@
 # Every capability statement and number on the site, with its source and date (atx-website-plan.md WSD4).
-[]
+# A source is a file in ATX's repository (its path, and a line where it helps) or, where that file names a customer, a
+# neutral id (WSD27). state is the source's own: built, building (in development) or planned. Only built claims may
+# appear outside <Vision>; the build checks it.
+
+# --- ATX, the platform -------------------------------------------------------------------------------------------
+- id: atx-what
+  text: "ATX is the AI-native turbo design system: from understanding a design to an optimal version of it."
+  source: { kind: readme, ref: "README.md L3", state: built }
+  date: 2026-12-15
+- id: tt-computes
+  text: "Every engineering number on the platform comes from TurboTides' engine; ATX's server and the browser compute none."
+  source: { kind: readme, ref: "README.md L9-14, L61-62", state: built }
+  date: 2026-12-15
+- id: agent-proposes
+  text: "The agent proposes, TurboTides computes, the engineer decides."
+  source: { kind: readme, ref: "README.md L16", state: built }
+  date: 2026-12-15
+- id: ai-never-computes
+  text: "The AI Turbo Engineer never computes an engineering number or makes up geometry: every number it gives is TurboTides', read from a tool's result."
+  source: { kind: readme, ref: "README.md L25-33", state: built }
+  date: 2026-12-15
+- id: detection-deterministic
+  text: "Recognising the machine is deterministic geometry code: each answer carries a confidence, or becomes a question for the engineer."
+  source: { kind: readme, ref: "README.md L37", state: built }
+  date: 2026-12-15
+- id: commands-journaled
+  text: "Every change to a design is a command: journaled with who made it - the engineer, the AI or a script - undoable, recorded as Python and replayable."
+  source: { kind: plan, ref: "docs/designs/platform/engineering-commands-plan.md; server/commands.py L1-8", state: built }
+  date: 2026-12-15
+- id: approval
+  text: "A step that starts a compute run waits for the engineer's approval; the engineer's own decisions are refused to the AI."
+  source: { kind: readme, ref: "docs/ATX-MCP-API.md L22-23", state: built }
+  date: 2026-12-13
+- id: cites-trust
+  text: "Every result shows its fidelity, its trust and the design version it belongs to, and nothing stale is shown as current."
+  source: { kind: readme, ref: "CLAUDE.md L43-46 (rules 5 and 6)", state: built }
+  date: 2026-12-15
+- id: mcp-tools
+  text: "380 tools reach any MCP client - the same tools the AI Turbo Engineer uses."
+  value: "380"
+  source: { kind: readme, ref: "docs/ATX-MCP-API.md L31", state: built }
+  date: 2026-12-13
+- id: atx-script
+  text: "Every operation is an atx Python call that replays: a session is recorded and run again as a script."
+  source: { kind: plan, ref: "docs/designs/platform/run-script-plan.md", state: built }
+  date: 2026-10-06
+- id: plugins
+  text: "Plugins run as separate processes on a versioned contract with an SDK; their commands are journaled, undoable and open to the agent and to MCP."
+  source: { kind: plan, ref: "docs/designs/platform/atx-plugin-architecture-plan.md", state: built }
+  date: 2026-10-15
+
+# --- The AI Turbo Engineer -----------------------------------------------------------------------------------------
+- id: agent-in-atx
+  text: "Ask ATX, and the AI Turbo Engineer does the engineering work in front of you, with the same commands the engineer uses."
+  source: { kind: plan, ref: "docs/designs/platform/ai-native-step-plan.md L13", state: built }
+  date: 2026-09-29
+- id: plan-mode
+  text: "In plan mode the agent drafts a plan, the engineer edits and accepts it, and it runs only when told to."
+  source: { kind: plan, ref: "docs/designs/platform/agent-plan-mode-plan.md", state: built }
+  date: 2026-12-03
+- id: sub-agents
+  text: "One agent faces the engineer, with narrow helpers: a read-only researcher, an exact check of each answer's numbers and versions, and variants, each on its own copy of the design."
+  source: { kind: plan, ref: "docs/designs/platform/one-agent-focus-and-sub-agents-plan.md", state: built }
+  date: 2026-11-19
+- id: next-step
+  text: "The recommended next step, read from the design's own records, runs with one click."
+  source: { kind: plan, ref: "docs/designs/platform/recommended-next-step-plan.md", state: built }
+  date: 2026-10-09
+- id: auto-design
+  text: "Design automatically runs the 1D design, the geometry, the 2D, the CFD, the optimisation and the report in one go."
+  source: { kind: plan, ref: "docs/designs/platform/automatic-design-plan.md", state: built }
+  date: 2026-10-20
+
+# --- DIS, the engineering memory ----------------------------------------------------------------------------------
+- id: dis-memory
+  text: "DIS keeps every design and its versions, the evidence behind each number with its operating point, mesh, solver and trust, the decisions taken and curated engineering knowledge."
+  source: { kind: plan, ref: "docs/designs/dis/dis-plan.md; README.md L762-776", state: built }
+  date: 2026-10-01
+- id: dis-library
+  text: "Past designs are found and compared by requirement in the library, and opened back in ATX."
+  source: { kind: plan, ref: "docs/designs/dis/dis-to-atx-plan.md; README.md L780-786", state: built }
+  date: 2026-10-01
+- id: dis-cfd
+  text: "Each CFD result reaches the memory with its context, so the next design starts from what was learnt."
+  source: { kind: plan, ref: "docs/designs/cfd/cfd-results-to-dis-plan.md", state: built }
+  date: 2026-10-04
+- id: dis-local
+  text: "Knowledge search runs on local embeddings: nothing leaves the company's own servers."
+  source: { kind: plan, ref: "docs/designs/dis/dis-knowledge-help-plan.md; dis/atx_dis/embeddings.py L1-6", state: built }
+  date: 2026-12-15
+
+# --- Design -----------------------------------------------------------------------------------------------------
+- id: cad-detect
+  text: "ATX reads a STEP or IGES file and finds the rotation axis, the flow direction, the hub and shroud, the blades and the splitters."
+  source: { kind: plan, ref: "docs/designs/cad-import/cad-import-pipeline-plan.md; README.md L734-759", state: built }
+  date: 2026-12-15
+- id: cad-rebuild
+  text: "It rebuilds the CAD as a parametric TurboTides model and measures how close the model is to the CAD."
+  source: { kind: readme, ref: "README.md L3-7", state: built }
+  date: 2026-12-15
+- id: cad-zero-wrong
+  text: "No incorrect claim at high confidence on the corpus of 16 real CAD files."
+  value: "0 incorrect claims at high confidence on 16 real CAD files"
+  source: { kind: readme, ref: "README.md L748-751", state: built }
+  date: 2026-12-15
+- id: cad-time
+  text: "The whole analysis of an impeller's STEP file takes about 10 s."
+  value: "about 10 s"
+  source: { kind: readme, ref: "README.md L736", state: built }
+  date: 2026-12-15
+- id: case19
+  text: "An imported impeller optimised with nine CFD solves in 32 minutes, its total-to-total efficiency up 0.0037 at a pressure ratio of 5.36."
+  source: { kind: readme, ref: "README.md L459", state: built }
+  date: 2026-12-15
+- id: optimisers
+  text: "Fitting and optimisation use classical optimisers - Levenberg-Marquardt and LGO - with TurboTides' CFD."
+  source: { kind: readme, ref: "README.md L38", state: built }
+  date: 2026-12-15
+- id: defaults
+  text: "Six default designs start from TurboTides' defaults: an air compressor, a refrigeration compressor, a water pump, a radial fan, an axial fan and an axial compressor."
+  source: { kind: plan, ref: "docs/designs/design-modes/default-designs-plan.md; docs/guides/default-designs-demo.md", state: built }
+  date: 2026-10-02
+- id: axial-compressor
+  text: "Axial compressors are laid out from a choice of flow and loading coefficients to their stages."
+  source: { kind: plan, ref: "docs/designs/design-modes/axial-compressor-phi-psi-plan.md", state: built }
+  date: 2026-12-06
+- id: axial-turbine
+  text: "Axial turbines are designed stage by stage, as a stack of stages."
+  source: { kind: plan, ref: "docs/designs/design-modes/axial-turbine-stage-stack-plan.md", state: built }
+  date: 2026-12-07
+- id: machines-scenarios
+  text: "Pumps, radial fans, radial turbines and single-stage axial turbines run through the same workflow, the AI Turbo Engineer included, each CFD shown with its trust."
+  source: { kind: demo, ref: "docs/guides/ai-turbo-engineer-scenarios.md", state: built }
+  date: 2026-11-08
+
+# --- Simulation ---------------------------------------------------------------------------------------------------
+- id: cfd-chain
+  text: "TurboTides meshes and solves the passage; a geometry it refuses is never meshed, and a mesh that fails is never solved."
+  source: { kind: readme, ref: "README.md L426-428", state: built }
+  date: 2026-12-15
+- id: cfd-post
+  text: "Results are explored in the browser - surfaces, cuts, probes, streamlines, blade loading, meridional and blade-to-blade views, comparisons - with every value TurboTides'."
+  source: { kind: plan, ref: "docs/designs/cfd/cfd-postprocessing-plan.md", state: built }
+  date: 2026-10-03
+- id: cfd-pause
+  text: "A CFD run can be paused and restarted warm."
+  source: { kind: plan, ref: "docs/designs/cfd/cfd-solver-pause-plan.md", state: built }
+  date: 2026-12-12
+- id: fea
+  text: "TurboTides' structural analysis runs in every design mode, with stresses, frequencies and their trust."
+  source: { kind: plan, ref: "docs/designs/fea/fea-runs-plan.md", state: built }
+  date: 2026-10-04
+- id: life
+  text: "High-cycle fatigue margins and creep life are checked on the wheel."
+  source: { kind: readme, ref: "docs/ATX-MCP-API.md, run_hcf_margins and run_creep_life", state: built }
+  date: 2026-12-13
+- id: rotordynamics
+  text: "Rotor dynamics: static sag, the critical speed map, the Campbell diagram, whirl modes and unbalance response."
+  source: { kind: readme, ref: "docs/ATX-MCP-API.md, the rotor tools", state: built }
+  date: 2026-12-13
+
+# --- Applications -------------------------------------------------------------------------------------------------
+- id: optipro-studies
+  text: "OptiPro chains steps - an ATX design, expressions, Python, JavaScript, external CAE through OPP's adapters - into studies with parameters, objectives and constraints."
+  source: { kind: demo, ref: "docs/guides/optipro-opp-components-demo.md", state: built }
+  date: 2026-11-26
+- id: optipro-methods
+  text: "Sweeps (Latin hypercube, Monte Carlo, full factorial), smart sampling, LGO with several objectives and constraints, Pareto fronts, sensitivity and response surfaces."
+  source: { kind: plan, ref: "ATX plan OSP (the OptiPro plugin), as built 2026-11-05", state: built }
+  date: 2026-11-05
+- id: optipro-canvas
+  text: "Studies are set up on a canvas, component by component, as in TurboTides' OPP."
+  source: { kind: demo, ref: "docs/guides/optipro-opp-components-demo.md", state: built }
+  date: 2026-11-26
+- id: ffs-layer
+  text: "FFS, TurboTides' flow and thermal network solver, is the platform's network layer: ATX owns the workflow and FFS solves."
+  source: { kind: plan, ref: "docs/designs/ffs/ffs-exposure-plan.md", state: built }
+  date: 2026-10-13
+- id: ffs-defaults
+  text: "TurboTides' default cycles - Rankine, refrigeration, turbocharger, gas turbine and supercritical CO2 - are available as FFS networks."
+  source: { kind: plan, ref: "docs/designs/ffs/ffs-default-cycles-plan.md", state: built }
+  date: 2026-11-01
+- id: ffs-turbofan
+  text: "A two-spool separate-flow turbofan held as one FFS network, its design point solved with both shafts balanced."
+  source: { kind: demo, ref: "docs/guides/jetliner-turbofan-design-point-demo.md", state: built }
+  date: 2026-12-08
+- id: ffs-to-machine
+  text: "A machine in a cycle goes from the network to its own design and back: its compressor designed and optimised in ATX."
+  source: { kind: demo, ref: "docs/ATX-Cycle-to-Optimized-Compressor.pptx", state: built }
+  date: 2026-12-15
+- id: aerotides
+  text: "AeroTides takes a single-spool turbojet from requirements to an engine report, its compressor and turbine through TurboTides' 1D, geometry and 2D."
+  source: { kind: demo, ref: "docs/guides/aerotides-jet-engine-demo.md", state: built }
+  date: 2026-11-19
+
+# --- The vision: what comes next (only inside <Vision>) -----------------------------------------------------------
+- id: vision-axial-meanline
+  text: "An axial meanline engine of ATX's own, for multistage axial compressors and turbines."
+  source: { kind: plan, ref: "docs/designs/design-modes/axial-meanline-plan.md", state: building }
+  date: 2026-11-27
+- id: vision-turbine-auto
+  text: "Turbines designed automatically from a requirement, as compressors are today."
+  source: { kind: plan, ref: "ATX plan TAP (turbine automatic design), built in part 2026-11-07", state: building }
+  date: 2026-11-07
+- id: vision-hybrid-cfd
+  text: "CFD straight from the CAD as it came, beside the rebuilt model, for parts no template fits."
+  source: { kind: plan, ref: "docs/designs/cfd/hybrid-cad-to-cfd-plan.md", state: building }
+  date: 2026-10-28
+- id: vision-sub-agents-next
+  text: "More helpers for the AI Turbo Engineer, each narrow, each checked, working in parallel on copies of a design."
+  source: { kind: plan, ref: "ATX plan SAN (sub-agents, the next step), answered 2026-11-19", state: planned }
+  date: 2026-11-19
+- id: vision-global-search
+  text: "Global search of the design space, with candidates solved in parallel and reduced-order models in the loop that state their error."
+  source: { kind: plan, ref: "ATX design note AB-5 (the platform's limits, 2026-10-25)", state: planned }
+  date: 2026-10-25

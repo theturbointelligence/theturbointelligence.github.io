@@ -5,12 +5,15 @@ import { demo, legal, nav, site } from "@/lib/site";
 // click away under the names Google's review uses (WSD17).
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-navy text-highlight">
+    <footer className="border-t border-viewer-line bg-navy text-highlight">
       <div className="wrap grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="text-lg font-semibold text-paper">{site.company}</p>
-          <p className="mt-2 max-w-md text-sm leading-relaxed">
-            {site.platform}, {site.platformLine}, in collaboration with {site.partner}.
+          <p className="mt-2 max-w-md text-sm leading-relaxed" data-intro>
+            {site.intro}
+          </p>
+          <p className="mt-2 max-w-md text-sm leading-relaxed" data-mission>
+            {site.mission}
           </p>
           <p className="mt-4 text-sm">
             <a href={site.channel.url} className="underline underline-offset-2 hover:text-paper">

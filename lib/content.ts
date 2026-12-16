@@ -26,6 +26,8 @@ export const pageSchema = z.object({
   headline: z.string().optional(),
   lead: z.string().optional(),
   actions: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  // the platform's layers the page uses, named in a strip under its header (WSD30)
+  layers: z.array(layerId).default([]),
   // section headings and leads, so a page's words stay in content/ rather than in its code
   sections: z.record(z.string(), z.object({ title: z.string(), lead: z.string().optional() })).default({}),
 });
@@ -37,6 +39,8 @@ export const productSchema = z.object({
   summary: z.string(),
   layers: z.array(layerId).min(1),
   image: z.string().optional(),
+  // cleared pictures from media.yaml of the platform doing this work (WSD7); a product shows three or more
+  gallery: z.array(z.string()).default([]),
 });
 
 export const solutionSchema = productSchema;

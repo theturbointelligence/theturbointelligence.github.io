@@ -79,7 +79,7 @@ function visionLines(text: string): Set<number> {
 }
 
 // Front-matter and YAML fields that hold names, paths and numbers that aren't claims.
-const EXEMPT_KEYS = new Set(["sources", "order", "layers", "image", "href", "locale", "id"]);
+const EXEMPT_KEYS = new Set(["sources", "order", "layers", "image", "gallery", "href", "locale", "id"]);
 
 /** The prose string values of parsed YAML, skipping fields that hold names, paths and orders. */
 function stringValues(data: unknown): string[] {

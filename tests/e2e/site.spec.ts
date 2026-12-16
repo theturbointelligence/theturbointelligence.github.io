@@ -5,7 +5,7 @@ const WIDTHS = [1440, 1024, 768, 375];
 const ALL = pages();
 
 test("the seven primary pages and the uploader's pages are built (WSD16, WSD17)", () => {
-  for (const p of ["/", "/platform", "/products", "/solutions", "/insights", "/about", "/contact", "/privacy", "/terms"]) {
+  for (const p of ["/", "/platform", "/products", "/solutions", "/insights", "/about", "/contact", "/privacy", "/terms", "/uploader"]) {
     expect(ALL, p).toContain(p);
   }
 });

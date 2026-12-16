@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CTA } from "@/components/CTA";
+import { Gallery } from "@/components/Gallery";
 import { PageHeader } from "@/components/Hero";
 import { LayersStrip } from "@/components/Layers";
 import { Mdx } from "@/components/Mdx";
@@ -35,6 +36,7 @@ export default async function Solution({ params }: { params: Promise<{ slug: str
       <Section>
         <Mdx source={p.body} />
       </Section>
+      <Gallery ids={p.front.gallery} />
       <CTA title={`See ${p.front.name} on your machine`} />
     </>
   );

@@ -27,6 +27,10 @@ describe("the media check (WSD7)", () => {
     expect(mediaRefs('<MachineViewer model="m" still="s" />').map((r) => r.id)).toEqual(["m", "s"]);
   });
 
+  it("reads a front matter gallery", () => {
+    expect(mediaRefs("gallery: [a, b-c]\n").map((r) => r.id)).toEqual(["a", "b-c"]);
+  });
+
   it("passes a cleared, listed picture that is there", () => {
     expect(run(true, '<Figure id="impeller" />\n')).toEqual([]);
   });
@@ -37,6 +41,11 @@ describe("the media check (WSD7)", () => {
 
   it("fails a picture that isn't listed", () => {
     expect(run(true, '<Figure id="other" />\n')[0].message).toMatch(/not in media.yaml/);
+  });
+
+  it("fails a model in public/models that isn't listed", () => {
+    const root = tree({ "content/media.yaml": "[]\n", "public/models/m.gltf": "{}" });
+    expect(checkMedia(path.join(root, "content"), path.join(root, "public"))[0].message).toMatch(/public\/models/);
   });
 
   it("fails a listed picture whose file is missing", () => {

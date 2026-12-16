@@ -7,8 +7,15 @@ const CHANNEL = "https://www.youtube.com/@TheTurboIntelligence";
 const text = async (page: import("@playwright/test").Page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
 const hrefs = (page: import("@playwright/test").Page) => page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href") ?? ""));
 
-test("the home page names the app and why it needs each scope", async ({ page }) => {
+test("the home page leaves the uploader to its own page (the owner, 2026-12-15)", async ({ page }) => {
   await page.goto("/");
+  expect(await page.locator("main #uploader").count()).toBe(0);
+  expect(await page.locator("main").innerText()).not.toContain("youtube.force-ssl");
+  expect(await page.locator(`footer a[href="/uploader"]`).count()).toBe(1);
+});
+
+test("the uploader's page names the app and why it needs each scope", async ({ page }) => {
+  await page.goto("/uploader");
   const t = await text(page);
   expect(t).toContain(APP);
   expect(await page.locator("#uploader").count()).toBe(1);

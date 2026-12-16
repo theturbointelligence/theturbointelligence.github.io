@@ -15,6 +15,11 @@ export const site = {
     id: "UCEvi0Rl51GkbqRN_WAE6hEg",
   },
   uploader: "The Turbo Intelligence Uploader",
+  // The company's introduction and mission, written once so About, Home, the footer and the Organization data read
+  // the same (WSD28).
+  intro:
+    "The Turbo Intelligence delivers ATX, the AI-native turbo design digital platform, in collaboration with TurboTides, and publishes its engineering cases on YouTube.",
+  mission: "To deliver an AI-native turbo design digital platform: from understanding a turbomachine to an optimal version of it.",
 } as const;
 
 export type NavItem = { href: string; label: string };
@@ -32,8 +37,10 @@ export const nav: NavItem[] = [
 export const demo: NavItem = { href: "/contact", label: "Request a Demo" };
 
 // The uploader's legal pages keep their published file names: Google's OAuth Branding page points to them (WSD17).
+// The uploader's description has a page of its own, off Home (the owner, 2026-12-15): the Branding page's
+// application home page is re-pointed to it before launch.
 export const legal = {
   privacy: "/privacy.html",
   terms: "/terms.html",
-  uploader: "/#uploader",
+  uploader: "/uploader",
 } as const;

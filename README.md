@@ -17,7 +17,7 @@ decisions cited in the code (WSD1, WSD4, ...) are those of the site's design and
 | `content/platform/layers.yaml` | The platform's four layers: simulation, design, intelligence, agentic |
 | `content/claims.yaml` | Every figure the site states, with its source (WSD4) |
 | `content/media.yaml` | Every picture or model the site shows, with its source and whether it is cleared (WSD7) |
-| `content/legal/` | The uploader's privacy policy, terms and section, kept word for word for Google's review (WSD17) |
+| `content/legal/` | The uploader's privacy policy, terms and description (its own page, `/uploader`), kept for Google's review (WSD17) |
 | `brand/` | The company's logo and the channel's video watermark, as the owner gave them ([brand/README.md](brand/README.md)) |
 | `app/` | The routes, one folder per page; `components/` holds the parts they share, `lib/` the loaders and checks |
 | `public/` | Files served as they are: `brand/` (the logo's web copies) and `media/` (cleared pictures and models) |
