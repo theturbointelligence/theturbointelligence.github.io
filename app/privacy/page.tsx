@@ -11,7 +11,7 @@ export default function Privacy() {
   return (
     <div className="wrap py-12">
       <h1 className="text-3xl font-semibold tracking-tight text-navy">Privacy policy</h1>
-      <LegalHtml html={legal("privacy", { form: !!services.firebase, analytics: !!services.ga4 })} />
+      <LegalHtml html={legal("privacy", { form: services.formspree ? "formspree" : services.firebase ? "firebase" : false, analytics: !!services.ga4 })} />
     </div>
   );
 }
