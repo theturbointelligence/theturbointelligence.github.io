@@ -20,7 +20,7 @@ decisions cited in the code (WSD1, WSD4, ...) are those of the site's design and
 | `content/legal/` | The uploader's privacy policy, terms and description (its own page, `/uploader`), kept for Google's review (WSD17) |
 | `content/videos/` | `videos.json`, the channel's public videos (written by `npm run fetch-videos`), and `meta.yaml`, each video's category, featured flag and pages (WSD9) |
 | `content/episodes/<slug>/` | A video's page, written by `npm run import-episode` from its upload package: metadata, transcript, its numbers as claims, and `youtube-links.txt` to paste on YouTube (WSD22-WSD24) |
-| `firebase/` | The demo request's back end: the Firestore rules, the function that mails a notice, and `functions/request.js`, the form's fields that the page, the function and the rules share (WSD10) |
+| `firebase/` | `functions/request.js`, the demo request's fields that the page checks; and the alternative Firebase back end: the Firestore rules, the function that mails a notice, and `functions/request.js`, the form's fields that the page, the function and the rules share (WSD10) |
 | `.github/workflows/deploy.yml` | Checks, builds and publishes the site to Pages; daily, it refreshes the video library (WSD13) |
 | `brand/` | The company's logo and the channel's video watermark, as the owner gave them ([brand/README.md](brand/README.md)) |
 | `app/` | The routes, one folder per page; `components/` holds the parts they share, `lib/` the loaders and checks |
@@ -87,12 +87,13 @@ untouched, so the uploader's pages that Google reviews never break.
 `.github/workflows/deploy.yml` checks, fetches the videos, builds and tests, and publishes `out/` on every push to
 `main`, once a day (to refresh the video library) and by hand. To launch, in this order:
 
-1. **The demo request** (optional at launch; without it the form says it isn't connected). In a Firebase project:
-   create Cloud Firestore; register a web app; turn on App Check with reCAPTCHA Enterprise for the site's address and
-   enforce it for Firestore; install the "Trigger Email from Firestore" extension with the SMTP account mail should
-   go out through (collection `mail`). Then, from `firebase/` with the Firebase CLI (`npx firebase-tools`):
-   `firebase deploy --only firestore:rules,functions` (it asks for `NOTIFY_TO`, the address requests are mailed to;
-   that address stays out of this repository).
+1. **The demo request.** The form posts to a Formspree form that mails each request to the company's address: create
+   it at formspree.io with that address, and put its id (the last part of `https://formspree.io/f/<id>`) in
+   `lib/site.ts`'s `formspree`. The address stays in Formspree, never in this repository. Without an id the form says
+   it isn't connected. (The Firebase route in `firebase/` is kept for a build with a Firebase project instead: create
+   Cloud Firestore, register a web app, enforce App Check with reCAPTCHA Enterprise, install the "Trigger Email from
+   Firestore" extension, then `firebase deploy --only firestore:rules,functions` from `firebase/`, which asks for
+   `NOTIFY_TO`; set `FIREBASE_CONFIG` and `APPCHECK_KEY` below.)
 2. **Analytics** (optional): a GA4 property with a web stream for the site's address.
 3. **The repository's variables** (Settings > Secrets and variables > Actions > Variables): `FIREBASE_CONFIG` (the web
    app's configuration as JSON), `APPCHECK_KEY`, `GA4_ID`. The privacy policy's website section names only what is

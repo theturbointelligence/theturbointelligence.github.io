@@ -3,6 +3,8 @@
 // part of the site that needs it stays off and says so, and the privacy policy says only what is on (WSD10, WSD11).
 // Firebase's web configuration and a GA4 measurement id are public by design: they name a project, they grant nothing.
 
+import { site } from "./site";
+
 export type FirebaseWeb = { apiKey: string; authDomain?: string; projectId: string; appId: string };
 
 function firebaseConfig(): FirebaseWeb | null {
@@ -14,6 +16,8 @@ function firebaseConfig(): FirebaseWeb | null {
 }
 
 export const services = {
+  // the demo request's Formspree form id; a build variable overrides the one in lib/site.ts (tests use a stand-in)
+  formspree: process.env.NEXT_PUBLIC_FORMSPREE_ID ?? site.formspree,
   firebase: firebaseConfig(),
   // the reCAPTCHA Enterprise site key App Check uses
   appCheckKey: process.env.NEXT_PUBLIC_APPCHECK_KEY ?? "",

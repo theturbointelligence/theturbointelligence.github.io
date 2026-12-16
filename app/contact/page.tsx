@@ -17,7 +17,7 @@ export default async function Contact() {
     <>
       <PageHeader eyebrow={doc.front.eyebrow} title={doc.front.headline ?? doc.front.title} lead={doc.front.lead} />
       <Section>
-        <ContactForm config={services.firebase} appCheckKey={services.appCheckKey} channel={site.channel.url} />
+        <ContactForm formspreeId={services.formspree} config={services.firebase} appCheckKey={services.appCheckKey} channel={site.channel.url} />
         {doc.body.trim() && (
           <div className="mt-10">
             <Mdx source={doc.body} />

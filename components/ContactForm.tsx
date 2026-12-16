@@ -5,9 +5,10 @@ import { check, FIELDS, INTERESTS } from "@/firebase/functions/request.js";
 import { track } from "@/lib/analytics";
 import type { FirebaseWeb } from "@/lib/services";
 
-// The demo request (atx-website-plan.md WSD10): checked here with the same definitions the function and the rules
-// use, then written to Firestore's create-only collection. Firebase loads only when the visitor sends. With no
-// Firebase project configured at build, the form says it isn't connected and sends nothing.
+// The demo request (atx-website-plan.md WSD10): checked here with firebase/functions/request.js, then sent to the
+// company's Formspree form, which mails it to the company's address (the owner, 2026-12-15); the Firebase route stays
+// for a build that has a Firebase project and no Formspree form. With neither, the form says it isn't connected and
+// sends nothing.
 
 type State = "idle" | "invalid" | "sending" | "sent" | "failed" | "offline";
 type Key = keyof typeof FIELDS;
@@ -29,8 +30,27 @@ async function send(config: FirebaseWeb, appCheckKey: string, data: Record<strin
   await addDoc(collection(getFirestore(app), "demoRequests"), { ...data, createdAt: serverTimestamp() });
 }
 
-export function ContactForm({ config, appCheckKey, channel }: { config: FirebaseWeb | null; appCheckKey: string; channel: string }) {
-  const [state, setState] = useState<State>(config ? "idle" : "offline");
+// Formspree's AJAX answer is JSON: { ok: true } or { errors: [{ field, message }] }. The reply goes to the visitor's
+// address (_replyto); _gotcha is its honeypot, left empty by people and filled by bots.
+async function formspree(id: string, data: Record<string, string>, gotcha: string) {
+  const r = await fetch(`https://formspree.io/f/${encodeURIComponent(id)}`, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({ ...data, _replyto: data.email, _subject: `Demo request: ${data.name} (${data.organisation})`, _gotcha: gotcha }),
+  });
+  if (!r.ok) {
+    const body = (await r.json().catch(() => ({}))) as { errors?: { message?: string }[] };
+    throw new Error(body.errors?.map((e) => e.message).join("; ") || `HTTP ${r.status}`);
+  }
+}
+
+export function ContactForm({ formspreeId, config, appCheckKey, channel }: {
+  formspreeId: string;
+  config: FirebaseWeb | null;
+  appCheckKey: string;
+  channel: string;
+}) {
+  const [state, setState] = useState<State>(formspreeId || config ? "idle" : "offline");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -45,10 +65,11 @@ export function ContactForm({ config, appCheckKey, channel }: { config: Firebase
     const found = check(data);
     setErrors(found);
     if (Object.keys(found).length) return setState("invalid");
-    if (!config) return setState("offline");
+    if (!formspreeId && !config) return setState("offline");
     setState("sending");
     try {
-      await send(config, appCheckKey, data);
+      if (formspreeId) await formspree(formspreeId, data, String(form.get("_gotcha") ?? ""));
+      else await send(config!, appCheckKey, data);
       track("demo_request", { interest: data.interest });
       setState("sent");
     } catch {
@@ -78,7 +99,14 @@ export function ContactForm({ config, appCheckKey, channel }: { config: Firebase
   const aria = (k: Key) => ({ name: k, "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `${k}-error` : undefined });
 
   return (
-    <form onSubmit={submit} noValidate className="grid max-w-2xl gap-5" data-form-state={state} data-contact-form>
+    <form
+      onSubmit={submit}
+      noValidate
+      className="grid max-w-2xl gap-5"
+      data-form-state={state}
+      data-form-route={formspreeId ? "formspree" : config ? "firebase" : "none"}
+      data-contact-form
+    >
       <div className="grid gap-5 md:grid-cols-2">
         {field("name", <input {...aria("name")} autoComplete="name" maxLength={FIELDS.name.max} className={box} />)}
         {field("organisation", <input {...aria("organisation")} autoComplete="organization" maxLength={FIELDS.organisation.max} className={box} />)}
@@ -94,6 +122,7 @@ export function ContactForm({ config, appCheckKey, channel }: { config: Firebase
         )}
       </div>
       {field("message", <textarea {...aria("message")} rows={5} maxLength={FIELDS.message.max} className={box} />)}
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" className="btn bg-cyan text-navy" disabled={state === "sending"}>
           {state === "sending" ? "Sending..." : "Request a demo"}
@@ -101,7 +130,7 @@ export function ContactForm({ config, appCheckKey, channel }: { config: Firebase
         {state === "invalid" && <p className="text-sm text-channel-red" role="alert">Please check the fields marked above.</p>}
         {state === "failed" && (
           <p className="text-sm text-channel-red" role="alert">
-            The request could not be sent: the form&apos;s service did not answer. Please try again, or reach us through{" "}
+            The request could not be sent: the form&apos;s service did not take it. Please try again, or reach us through{" "}
             <a href={channel} className="underline">the channel</a>.
           </p>
         )}
