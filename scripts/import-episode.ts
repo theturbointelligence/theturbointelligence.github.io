@@ -4,7 +4,8 @@
 // Brings one published episode onto the site from its upload package (atx-website-plan.md WSD22, WSD23): the
 // package's video\ folder (uploaded.json, youtube.json, captions.srt, thumbnail.jpg, poster.jpg, stills\,
 // render.json) and its short\ folder, plus the episode's facts.json from the video plugin. It refuses a video that
-// isn't public on YouTube, so nothing private reaches the public repository (WSR12). The commit and push are the
+// isn't public on YouTube - by its package or, since the package keeps its privacy at upload, by the channel's feed
+// in content/videos/videos.json - so nothing private reaches the public repository (WSR12). The commit and push are the
 // owner's (WSD15).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -12,7 +13,8 @@ import path from "node:path";
 import sharp from "sharp";
 import { stringify } from "yaml";
 import { layerId, type LayerId } from "../lib/content";
-import { episodeJson, factClaims, pickStills, refusal, toVtt, utmLinks, type Fact, type Uploaded } from "../lib/episode";
+import { episodeJson, factClaims, pickFrames, pickStills, refusal, toVtt, utmLinks, type Fact, type Uploaded } from "../lib/episode";
+import { chaptersFrom, clock } from "../lib/videos";
 import { site } from "../lib/site";
 
 const PLUGIN_EPISODES = "C:/Users/mikej/SoftDev/ATX_Plugin/ATX_Plugin_Video_Turbo_Intelligence/episodes";
@@ -41,8 +43,12 @@ export async function importEpisode(argv: string[]): Promise<string> {
     return p;
   };
 
+  // the channel's public videos now, as fetch-videos last read them from its feed (WSD23)
+  const content = o.out || path.join(process.cwd(), "content");
+  const feedFile = path.join(content, "videos", "videos.json");
+  const publicNow = new Set<string>(existsSync(feedFile) ? json<{ youtube_id: string }[]>(feedFile).map((v) => v.youtube_id) : []);
   const up = json<Uploaded>(need("uploaded.json"));
-  const no = refusal(up, site.channel.id);
+  const no = refusal(up, site.channel.id, publicNow);
   if (no) throw new Error(`not imported: ${no}`);
 
   const render = existsSync(path.join(video, "render.json")) ? json<{ episode?: string; seconds?: number }>(path.join(video, "render.json")) : {};
@@ -59,9 +65,9 @@ export async function importEpisode(argv: string[]): Promise<string> {
   const layers = list(o.layers || "simulation,design").map((l) => layerId.parse(l)) as LayerId[];
   const shortDir = path.join(path.resolve(video), "..", "short");
   const short = existsSync(path.join(shortDir, "uploaded.json")) ? json<Uploaded>(path.join(shortDir, "uploaded.json")) : null;
-  const shortId = short && !refusal(short, site.channel.id) ? short.videoId : undefined;
+  const shortId = short && !refusal(short, site.channel.id, publicNow) ? short.videoId : undefined;
 
-  const out = path.join(o.out || path.join(process.cwd(), "content"), "episodes", slug);
+  const out = path.join(content, "episodes", slug);
   const pub = path.join(o.public || path.join(process.cwd(), "public"), "episodes", slug);
   mkdirSync(out, { recursive: true });
   mkdirSync(pub, { recursive: true });
@@ -83,6 +89,14 @@ export async function importEpisode(argv: string[]): Promise<string> {
     const name = f.replace(/-60\.\w+$/, "");
     await sharp(path.join(stillsDir, f)).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(pub, `${name}.webp`));
     stills.push({ file: `episodes/${slug}/${name}.webp`, alt: `${yt.title}: ${name.replace(/^[a-z]+-/, "").replace(/-/g, " ")}` });
+  }
+  const framesDir = path.join(video, "frames");
+  if (!stills.length && existsSync(framesDir)) {
+    for (const f of pickFrames(readdirSync(framesDir), chaptersFrom(yt.description))) {
+      const name = `frame-${f.t}`;
+      await sharp(path.join(framesDir, f.file)).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(pub, `${name}.webp`));
+      stills.push({ file: `episodes/${slug}/${name}.webp`, alt: `${yt.title}: ${f.chapter}, at ${clock(f.t)}` });
+    }
   }
 
   const claims = factClaims(slug, episode, facts);

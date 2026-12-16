@@ -1,4 +1,7 @@
-# The editorial part of the video library (atx-website-plan.md WSD9): each public video's category, whether it is
-# featured on Home, and the pages it belongs to (e.g. /products/ffs). A video not listed here is in "explained".
-# categories: explained, technology, industry, atx-in-action
-[]
+# Each public video's editorial data (atx-website-plan.md WSD9): its category (explained, technology, industry,
+# atx-in-action), whether Home features it, and any page beyond its episode's products and solutions that lists it.
+- youtube_id: thDfE-R1wjw
+  category: explained
+  featured: true
+- youtube_id: 81FFlo-_q3M
+  category: explained

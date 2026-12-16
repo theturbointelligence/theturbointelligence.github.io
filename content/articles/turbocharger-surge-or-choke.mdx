@@ -1,0 +1,65 @@
+---
+title: "Surge or choke: which limit governs a turbocharger's match"
+description: A turbocharger matched at an engine's full-power point, solved along the full-throttle operating line - its surge margin stays wide, and choke at high speed governs the match.
+kind: case-study
+date: 2026-12-16
+summary: Matched at full power, the compressor keeps a wide surge margin along the whole operating line. Its narrowest margin is to choke, when the engine is over-revved.
+video: turbocharger-matching
+products: [atx, ffs]
+solutions: [turbomachinery-design, thermal-and-flow-networks]
+layers: [simulation, design]
+---
+
+A turbocharger lets a small engine deliver the power of a larger one, driven by the engine's own exhaust. This case
+asks one question of a turbocharger matched to an engine at its full-power point: along the engine's full-throttle
+operating line, does its compressor stay clear of surge and choke, and which limit governs?
+
+<Video episode="turbocharger-matching" />
+
+## The design point
+
+At full power the intake air arrives at <Claim id="turbocharger-matching-p-amb" /> and <Claim id="turbocharger-matching-t-amb" />. The compressor raises it to <Claim id="turbocharger-matching-p-boost" />, a <Claim id="turbocharger-matching-pr" />, and delivers <Claim id="turbocharger-matching-air" />. It turns at <Claim id="turbocharger-matching-rpm" /> and takes <Claim id="turbocharger-matching-power" /> of shaft work, all of it from the turbine: on a free shaft, with no link to the crankshaft, the two works balance.
+
+Compression heats the charge to <Claim id="turbocharger-matching-t-comp" />, and the intercooler cools it to <Claim id="turbocharger-matching-t-ic" /> before it reaches the cylinders, so each receives more air. On the exhaust side the gas cools across the turbine from <Claim id="turbocharger-matching-t-exh" /> to <Claim id="turbocharger-matching-t-tout" />. Here the compressor runs at <Claim id="turbocharger-matching-eta-c" /> and the turbine at <Claim id="turbocharger-matching-eta-t" />.
+
+<Still episode="turbocharger-matching" frame="frame-104" />
+
+## Three constraints
+
+The match must respect three constraints. The compressor must stay clear of surge at low engine speed, where the
+flow is small, and clear of choke at high speed, where the flow is large. The turbine must balance the compressor's
+work on the free shaft. And the engine does not run only at its design point: as its speed rises at full throttle,
+it asks for more air and more boost at every step. The question is whether one matched machine serves that whole
+range.
+
+## The operating line
+
+The engine's operating line joins seven points along its full-throttle speed range. Each was solved with the shaft
+free to find its own speed, and each is placed on the compressor's solved map, between its surge line and its choke
+edge.
+
+<Still episode="turbocharger-matching" frame="frame-420" />
+
+- **Low engine speed.** The shaft turns at <Claim id="turbocharger-matching-low-speed" />, the compressor works at a <Claim id="turbocharger-matching-low-pr" />, and the turbine produces <Claim id="turbocharger-matching-low-power" />. The exhaust carries too little energy to raise the shaft's speed quickly: this is where turbo lag comes from.
+- **Mid engine speed.** At <Claim id="turbocharger-matching-mid-speed" /> the compressor sits near the centre of its efficiency contours, at its best along the line: <Claim id="turbocharger-matching-mid-eta" />.
+- **Full power.** The line arrives at the design point, <Claim id="turbocharger-matching-full-rpm" />, with the compressor at <Claim id="turbocharger-matching-full-eta" /> and the turbine at <Claim id="turbocharger-matching-full-teta" />.
+- **Over-revved.** At <Claim id="turbocharger-matching-over-speed" /> the point lies close to the choke edge, where the speed lines fall steeply and each further step in shaft speed adds little flow. The compressor's efficiency falls to <Claim id="turbocharger-matching-over-eta" />.
+
+## The finding: choke governs
+
+The surge margin is the distance from an operating point to the surge line. Along this line the compressor keeps <Claim id="turbocharger-matching-low-surge" /> at low engine speed and <Claim id="turbocharger-matching-full-surge" /> at full power: the margin narrows as the engine slows, but it stays wide everywhere.
+
+The narrow margin is on the other side. Over-revved, its <Claim id="turbocharger-matching-over-choke" /> is the narrowest margin anywhere on the line. The governing limit of this match is choke at high speed, and a design that extends this engine's speed range would start from that limit.
+
+At full power the exhaust's back pressure is <Claim id="turbocharger-matching-full-back" />, below the boost of <Claim id="turbocharger-matching-p-boost" />, so the pressure difference across the engine assists its gas exchange at that point.
+
+## What the model leaves out
+
+The model is simplified, and the case says where. The solver sets the wastegate's flow at each point, and even at low engine speed the exhaust is <Claim id="turbocharger-matching-low-wg" />; at full power, <Claim id="turbocharger-matching-full-wg" />. A production control would keep the wastegate closed at low speed to build boost sooner. The engine is a generic four-cylinder block, illustrative and not sized to the turbocharger.
+
+## How it was solved
+
+The engine and its turbocharger were assembled in ATX as one flow network, and each wheel was designed from it at
+meanline level. Both wheels' maps were solved line by line, and the operating line was matched on them. Every number
+on this page is one of those solved results; hover a number for its source's state and date, and see the
+[video's page](/insights/videos/turbocharger-matching) for its chapters and transcript.

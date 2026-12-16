@@ -73,12 +73,15 @@ export function meta(): Map<string, Meta> {
 // one meant (§2 #16).
 export function library(): (Video & { meta: Meta; episode?: string })[] {
   const m = meta();
-  const eps = new Map(allEpisodes().map((e) => [e.youtube_id, e]));
+  const all = allEpisodes();
+  const eps = new Map(all.map((e) => [e.youtube_id, e]));
+  // a Short's own vertical poster from its episode's package: the feed's thumbnail of a Short is a letterboxed frame
+  const shortPosters = new Map(all.filter((e) => e.short_id && e.short_poster).map((e) => [e.short_id!, e.short_poster!]));
   return videos().map((v) => {
     const e = eps.get(v.youtube_id);
     return {
       ...v,
-      thumbnail: e?.thumbnail ?? v.thumbnail,
+      thumbnail: e?.thumbnail ?? shortPosters.get(v.youtube_id) ?? v.thumbnail,
       meta: m.get(v.youtube_id) ?? { youtube_id: v.youtube_id, category: "explained", featured: false, pages: [] },
       episode: e?.slug,
     };
