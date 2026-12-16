@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { parse as parseYaml } from "yaml";
 import { describe, expect, it } from "vitest";
 import { checkClaims, loadClaims } from "@/lib/claims";
-import { factClaims, pickStills, refusal, toVtt, utmLinks } from "@/lib/episode";
+import { factClaims, pickFrames, pickStills, refusal, toVtt, utmLinks } from "@/lib/episode";
 import { parseFeed } from "@/lib/feed";
 import { chaptersFrom, descriptionBlocks, isoDuration, parseVtt } from "@/lib/videos";
 import { importEpisode } from "../../scripts/import-episode";
@@ -70,6 +70,8 @@ describe("an episode's import (WSD23)", () => {
     expect(refusal({ ...up, privacy: "unlisted" }, CHANNEL)).toMatch(/unlisted/);
     expect(refusal({ ...up, privacy: "public" }, CHANNEL)).toBeNull();
     expect(refusal({ ...up, privacy: "public", channel: { id: "UCother" } }, CHANNEL)).toMatch(/another channel/);
+    // the package says private, the channel's feed lists it: public now
+    expect(refusal(up, CHANNEL, new Set(["OHxvysZ65-I"]))).toBeNull();
   });
 
   it("makes a claim of each shown fact, with its run and trust, and skips facts with nothing to show", () => {
@@ -83,11 +85,37 @@ describe("an episode's import (WSD23)", () => {
     expect(c[0].source).toEqual({ kind: "facts", ref: "episodes/jet-case/facts.json#pr (TurboTides run R1, design version v11, trust settled)", state: "built" });
     expect(c[1].text).toBe("Take-off: surge margin 47 %");
     expect(factClaims("jet", "jet-case", [{ id: "to_tit", show: "690 °C", source: {} }])[0].text).toBe("Take-off: turbine inlet temperature 690 °C");
+    const tc = factClaims("tc", "tc", [
+      { id: "t_comp", show: "67 °C", from: "line:compressor-intercooler.temperature", source: {} },
+      { id: "p_amb", show: "101 kPa", from: "line:intake-air.pressure", source: {} },
+      { id: "power", show: "4 kW", from: "machine:compressor.power", source: {} },
+      { id: "eta_t", show: "efficiency 91 %", from: "machine:turbine.efficiency", source: {} },
+      { id: "full_teta", show: "efficiency 91 %", from: "full.t.eta", source: {} },
+      { id: "full_wg", show: "60 % bypassed", from: "full.flow:Flow_point_2", source: {} },
+    ]);
+    expect(tc.map((c) => c.text)).toEqual([
+      "Design point: temperature after the compressor 67 °C",
+      "Design point: intake air pressure 101 kPa",
+      "Design point: compressor power 4 kW",
+      "Design point, turbine: efficiency 91 %",
+      "Full power, turbine: efficiency 91 %",
+      "Full power: wastegate 60 % bypassed",
+    ]);
   });
 
   it("picks one mid-beat still a group, at most six", () => {
     const files = ["a-x-20.jpg", "a-x-60.jpg", "a-y-60.jpg", "c-z-60.jpg", "c-z-95.jpg", "dc-p-60.jpg", "m-q-60.jpg"];
     expect(pickStills(files)).toEqual(["a-x-60.jpg", "c-z-60.jpg", "dc-p-60.jpg", "m-q-60.jpg"]);
+  });
+
+  it("without stills, takes the render's frames between the overview and the closing", () => {
+    const chapters = [{ t_s: 0, title: "Overview" }, { t_s: 28, title: "The design challenge" }, { t_s: 101, title: "The machine" }, { t_s: 581, title: "Conclusion" }];
+    const files = ["f-4.jpg", "f-8.jpg", "f-30.jpg", "f-104.jpg", "f-215.jpg", "f-610.jpg", "f-654.jpg", "sheet.jpg"];
+    expect(pickFrames(files, chapters)).toEqual([
+      { file: "f-30.jpg", t: 30, chapter: "The design challenge" },
+      { file: "f-104.jpg", t: 104, chapter: "The machine" },
+      { file: "f-215.jpg", t: 215, chapter: "The machine" },
+    ]);
   });
 
   it("tags the page's address for GA4", () => {

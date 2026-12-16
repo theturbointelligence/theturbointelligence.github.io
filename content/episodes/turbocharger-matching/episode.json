@@ -1,0 +1,110 @@
+{
+  "slug": "turbocharger-matching",
+  "youtube_id": "thDfE-R1wjw",
+  "title": "Turbocharger Compressor Margins Across an Engine's Operating Line",
+  "description": "A turbocharger matched to an engine at its full-power point, examined along the engine's full-throttle operating line, to determine whether its compressor stays clear of surge and choke and which limit governs.\n\nThe case covers the design point, the turbocharger's arrangement and the physics of a radial compressor and turbine on a free shaft, then both wheels' solved maps, with the compressor's efficiency drawn as contours between its solved points, and the operating line at seven engine speeds from low speed to an over-revved point. The design point, the maps and every operating point were solved with an engineering model of the engine's air path and its two wheels.\n\nThis case covers:\n- The design point: boost, air flow, shaft work and shaft speed\n- The compressor, turbine, bearing housing, intercooler and wastegate, and the flow path through them\n- How a radial wheel's rim speed and swirl set its work, and how the map records it\n- Surge and choke as the compressor's two limits, and the solved operating line between them\n- Both margins along the line, the wastegate's share and what the model leaves out\n- The finding: the surge margin stays wide, and choke at high speed governs the match\n\nThe engine and the turbocharger are simplified and illustrative: the engine is a generic four-cylinder block, not sized to the turbocharger or to the case's design.\n\n#turbomachinery #turbocharger #engineeringsimulation\n\n0:00 Overview\n0:28 The design challenge\n1:41 The machine\n3:32 The governing physics\n5:42 Simulation results\n8:27 Engineering assessment\n9:41 Conclusion\n\nNumbers: a one-dimensional model of an illustrative turbocharger's air path, its two wheels on their maps (solved 2026-12-16).\n\nFollow The Turbo Intelligence for further engineering cases: https://www.youtube.com/@TheTurboIntelligence?sub_confirmation=1",
+  "published": "2026-12-16T05:48:08+00:00",
+  "duration_s": 655.4333,
+  "chapters": [
+    {
+      "t_s": 0,
+      "title": "Overview"
+    },
+    {
+      "t_s": 28,
+      "title": "The design challenge"
+    },
+    {
+      "t_s": 101,
+      "title": "The machine"
+    },
+    {
+      "t_s": 212,
+      "title": "The governing physics"
+    },
+    {
+      "t_s": 342,
+      "title": "Simulation results"
+    },
+    {
+      "t_s": 507,
+      "title": "Engineering assessment"
+    },
+    {
+      "t_s": 581,
+      "title": "Conclusion"
+    }
+  ],
+  "short_id": "81FFlo-_q3M",
+  "short_poster": "episodes/turbocharger-matching/short.webp",
+  "layers": [
+    "simulation",
+    "design"
+  ],
+  "products": [
+    "atx",
+    "ffs"
+  ],
+  "solutions": [
+    "turbomachinery-design",
+    "thermal-and-flow-networks"
+  ],
+  "thumbnail": "episodes/turbocharger-matching/thumbnail.webp",
+  "stills": [
+    {
+      "file": "episodes/turbocharger-matching/frame-30.webp",
+      "alt": "A four-cylinder engine with its turbocharger and intercooler, at the design challenge"
+    },
+    {
+      "file": "episodes/turbocharger-matching/frame-104.webp",
+      "alt": "The turbocharger's compressor and turbine on one shaft, in red and steel"
+    },
+    {
+      "file": "episodes/turbocharger-matching/frame-215.webp",
+      "alt": "The radial compressor wheel inside its housing, turning the flow"
+    },
+    {
+      "file": "episodes/turbocharger-matching/frame-350.webp",
+      "alt": "The compressor's solved map: pressure ratio against corrected air flow, speed lines and efficiency contours"
+    },
+    {
+      "file": "episodes/turbocharger-matching/frame-420.webp",
+      "alt": "The compressor's map with the solved operating line between the surge line and choke"
+    },
+    {
+      "file": "episodes/turbocharger-matching/frame-470.webp",
+      "alt": "The turbine's solved map: gas flow against expansion ratio"
+    }
+  ],
+  "facts": [
+    "turbocharger-matching-pr",
+    "turbocharger-matching-rpm",
+    "turbocharger-matching-power",
+    "turbocharger-matching-air",
+    "turbocharger-matching-p-amb",
+    "turbocharger-matching-p-boost",
+    "turbocharger-matching-t-amb",
+    "turbocharger-matching-t-comp",
+    "turbocharger-matching-t-ic",
+    "turbocharger-matching-t-exh",
+    "turbocharger-matching-t-tout",
+    "turbocharger-matching-eta-c",
+    "turbocharger-matching-eta-t",
+    "turbocharger-matching-low-speed",
+    "turbocharger-matching-low-pr",
+    "turbocharger-matching-low-surge",
+    "turbocharger-matching-low-power",
+    "turbocharger-matching-mid-speed",
+    "turbocharger-matching-mid-eta",
+    "turbocharger-matching-full-rpm",
+    "turbocharger-matching-full-surge",
+    "turbocharger-matching-full-eta",
+    "turbocharger-matching-full-wg",
+    "turbocharger-matching-low-wg",
+    "turbocharger-matching-full-back",
+    "turbocharger-matching-full-teta",
+    "turbocharger-matching-over-speed",
+    "turbocharger-matching-over-eta",
+    "turbocharger-matching-over-choke"
+  ]
+}

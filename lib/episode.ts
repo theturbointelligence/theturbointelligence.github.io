@@ -10,13 +10,16 @@ export type Fact = {
   show?: string;
   value?: unknown;
   unit?: string;
+  from?: string; // the TurboTides path the number was read from
   source: { kind?: string; trust?: string; run?: string; version?: string; date?: string };
 };
 
 /** The refusal WSD23 names: a video goes on the site only once the owner has made it public on YouTube. */
-export function refusal(up: Uploaded, channelId: string): string | null {
+// uploaded.json is the privacy at upload; the channel's feed is the privacy now (WSD23): a video the feed lists is
+// public, whatever the package says.
+export function refusal(up: Uploaded, channelId: string, publicNow: ReadonlySet<string> = new Set()): string | null {
   if (up.channel?.id && up.channel.id !== channelId) return `the video ${up.videoId} is on another channel (${up.channel.id})`;
-  if (up.privacy !== "public") {
+  if (up.privacy !== "public" && !publicNow.has(up.videoId)) {
     return `the video ${up.videoId} is ${up.privacy} on YouTube: make it public in YouTube Studio, then import it again`;
   }
   return null;
@@ -43,22 +46,54 @@ const WHEN: [RegExp, string][] = [
   [/^descent_/, "Descent"],
   [/^approach_/, "Approach"],
   [/^idle_/, "Ground idle"],
+  [/^low_/, "Low engine speed"],
+  [/^mid_/, "Mid engine speed"],
+  [/^full_/, "Full power"],
+  [/^over_/, "Over-revved"],
+  [/_c$/, "Design point, compressor"],
+  [/_t$/, "Design point, turbine"],
 ];
 
 // What a bare number measures, by the fact id's last word, for facts whose words start with the number
 // ("1,080 °C" is the turbine inlet temperature).
-const QUANTITY: Record<string, string> = { tit: "turbine inlet temperature", rpm: "shaft speed", flow: "air flow" };
+const QUANTITY: Record<string, string> = {
+  tit: "turbine inlet temperature",
+  rpm: "shaft speed",
+  flow: "air flow",
+  back: "back pressure",
+  wg: "wastegate",
+};
+
+// Otherwise the fact's TurboTides path names it: a machine's property, or a line's from the machine before it
+// ("line:compressor-intercooler.temperature" is the temperature after the compressor).
+const PROPERTY: Record<string, string> = { pressure: "pressure", temperature: "temperature", power: "power", rpm: "shaft speed" };
+function fromPath(from?: string): { quantity?: string; point?: string } {
+  if (!from) return {};
+  const m = from.match(/^(machine|line):([\w-]+)\.(\w+)$/);
+  if (!m) return {};
+  const prop = PROPERTY[m[3]];
+  // a machine's own figure (its efficiency, its pressure ratio) names the machine in the point
+  if (!prop) return { point: m[1] === "machine" ? `Design point, ${m[2]}` : "Design point" };
+  if (m[1] === "machine") return { point: "Design point", quantity: m[3] === "rpm" ? prop : `${m[2]} ${prop}` };
+  const [a] = m[2].split("-");
+  return { point: "Design point", quantity: m[2] === "intake-air" ? `intake air ${prop}` : `${prop} after the ${a}` };
+}
+
+// a point's compressor or turbine, from the path's ".c." or ".t."
+const machineOf = (from?: string) => (from?.match(/\.c\./) ? ", compressor" : from?.match(/\.t\./) ? ", turbine" : "");
 
 /** The episode's numbers as claims on its facts.json (WSD4): each with the TurboTides run and trust it came from. */
 export function factClaims(slug: string, episode: string, facts: Fact[]) {
   return facts
     .filter((f) => f.show)
     .map((f) => {
-      const when = WHEN.find(([re]) => re.test(f.id))?.[1];
+      const path = fromPath(f.from);
+      // the TurboTides path decides where it has one; the id's prefix only for facts without
+      const when = path.point ?? WHEN.find(([re]) => re.test(f.id))?.[1]?.concat(machineOf(f.from));
       const src = [f.source.run && `TurboTides run ${f.source.run}`, f.source.version && `design version ${f.source.version}`, f.source.trust && `trust ${f.source.trust}`]
         .filter(Boolean)
         .join(", ");
-      const q = /^\d/.test(f.show!) ? QUANTITY[f.id.split("_").pop()!] : undefined;
+      const q = /^\d/.test(f.show!) ? (QUANTITY[f.id.split("_").pop()!] ?? path.quantity) : undefined;
       const words = q ? `${q} ${f.show}` : f.show!;
       return {
         id: `${slug}-${f.id.replace(/_/g, "-")}`,
@@ -82,6 +117,21 @@ export function pickStills(files: string[], max = 6): string[] {
     out.push(f);
   }
   return out.slice(0, max);
+}
+
+/** A package with no mid-beat stills keeps frames of the render itself, frames/f-<second>.jpg: those from the second
+ * chapter's start (after the opening card and overview) to the last chapter's start (before the closing and its
+ * bridge to another case), at most six, evenly spread. */
+export function pickFrames(files: string[], chapters: { t_s: number; title: string }[], max = 6): { file: string; t: number; chapter: string }[] {
+  if (chapters.length < 3) return [];
+  const from = chapters[1].t_s;
+  const to = chapters[chapters.length - 1].t_s;
+  const frames = files
+    .map((f) => ({ file: f, t: Number(f.match(/^f-(\d+)\.(?:jpe?g|png)$/i)?.[1] ?? NaN) }))
+    .filter((f) => Number.isFinite(f.t) && f.t >= from && f.t < to)
+    .sort((a, b) => a.t - b.t);
+  const pick = frames.length <= max ? frames : Array.from({ length: max }, (_, i) => frames[Math.round((i * (frames.length - 1)) / (max - 1))]);
+  return pick.map((f) => ({ ...f, chapter: [...chapters].reverse().find((c) => c.t_s <= f.t)!.title }));
 }
 
 /** The text the owner pastes into the video's description and pinned comment (WSD24): its page, tagged for GA4. */

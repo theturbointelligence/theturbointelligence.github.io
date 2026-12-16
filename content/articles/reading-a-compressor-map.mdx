@@ -1,0 +1,73 @@
+---
+title: "Reading a compressor map: speed lines, surge, choke and the operating line"
+description: How a radial compressor's map records its work, and how to read an engine's operating line on it - with a solved turbocharger as the example.
+kind: article
+date: 2026-12-16
+summary: A compressor's map says where it can run, and how well. Reading a solved turbocharger's map, from its axes to the operating line between surge and choke.
+video: turbocharger-matching
+products: [atx]
+solutions: [turbomachinery-design]
+layers: [simulation, design]
+---
+
+Every matching question about a compressor ends on its map: where the machine can run, how well it runs there, and
+how close it comes to its limits. This article reads one map, the solved map of the turbocharger in
+[the turbocharger case](/insights/articles/turbocharger-surge-or-choke), from its axes to the engine's operating line.
+
+## What the wheel does
+
+A radial compressor does its work by turning the flow. The air enters at the eye, the wheel's inlet near the axis,
+and the blades carry it outwards and give it speed. It leaves the blade tips with swirl, carried round at a large
+fraction of the rim's speed. The work given to each kilogram of air is the rim speed multiplied by that swirl.
+Around the wheel, the diffuser slows the air and converts that speed into pressure.
+
+That relation explains why a small wheel turns so fast: it must reach the rim speed the pressure rise requires. In the case, the compressor turns at <Claim id="turbocharger-matching-rpm" /> at its design point.
+
+<Still episode="turbocharger-matching" frame="frame-215" />
+
+The turbine applies the same principle in reverse. The exhaust enters with swirl from the scroll and leaves the wheel with almost none; the swirl the wheel removes becomes torque on the shaft. On a turbocharger's free shaft the two works must balance: at a steady speed the turbine's work equals the compressor's, <Claim id="turbocharger-matching-power" /> at the case's design point.
+
+## The map's axes and lines
+
+<Still episode="turbocharger-matching" frame="frame-350" />
+
+- **The horizontal axis** is the corrected mass flow: the flow scaled to standard inlet conditions, so that one map
+  serves any inlet pressure and temperature.
+- **The vertical axis** is the pressure ratio, outlet pressure over inlet pressure.
+- **Each speed line** is one shaft speed. On a solved map, each is solved point by point.
+- **The efficiency contours** join points of equal efficiency. On this map they are interpolated between the solved
+  points. Efficiency is highest near the middle of the map and falls towards its edges.
+
+Where an operating point lies on the map decides how much of the turbine's work becomes pressure.
+
+## The two limits
+
+- **Surge** is the flow reversal at the compressor's stability limit. The surge line runs along the left of the
+  speed lines; to its left, the compressor cannot operate steadily.
+- **Choke** is the flow limit reached when the passages run at the speed of sound. Each speed line ends there,
+  falling steeply, because the flow cannot increase further.
+
+Between them lies the region the engine may use. The margins measure how much of it each operating point keeps: the
+surge margin is the distance from an operating point to the surge line, and the choke margin the distance to the
+choke edge.
+
+## The operating line
+
+The engine's operating line joins the points the engine asks for along its speed range, each solved with the shaft
+free to find its own speed. On the case's map, the line starts low and to the left at low engine speed, where the flow is small, and climbs to the right as the engine speeds up. It keeps <Claim id="turbocharger-matching-low-surge" /> at its low-speed end, passes the centre of the contours near mid speed at <Claim id="turbocharger-matching-mid-eta" />, and ends, over-revved, with only <Claim id="turbocharger-matching-over-choke" />. Read from the map, that match is governed by choke at high speed, not by surge.
+
+## The turbine's own map
+
+<Still episode="turbocharger-matching" frame="frame-470" />
+
+The turbine has a map of its own. Each line is again one speed; the flow it passes rises with the expansion ratio
+and levels off as the turbine chokes. A chart that ranks axial turbine stages, such as Smith's, does not apply to a
+turbocharger's turbine: it is a single radial wheel, so its performance is read from its own map. In the case it runs at <Claim id="turbocharger-matching-full-teta" /> at full power.
+
+## Solved, not drawn
+
+A map is only as good as the points behind it. In the case, the engine and its turbocharger were assembled in
+[ATX](/products/atx) as one flow network, each wheel was designed from it at meanline level, both wheels' maps were
+solved line by line, and the operating line was matched on them, every point solved with the shaft free. The
+[video](/insights/videos/turbocharger-matching) adds the map's layers one at a time: the speed lines, the surge line,
+the choke edge, the design point and the operating line.

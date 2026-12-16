@@ -1,0 +1,262 @@
+# The episode's numbers, from facts.json (TurboTides runs through ATX); written by import-episode.
+- id: turbocharger-matching-pr
+  text: "Design point, compressor: pressure ratio 1.6"
+  value: pressure ratio 1.6
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#pr (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-rpm
+  text: "Design point: shaft speed 140,000 rpm"
+  value: 140,000 rpm
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#rpm (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-power
+  text: "Design point: compressor power 4 kW"
+  value: 4 kW
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#power (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-air
+  text: "Design point: 79 g/s of air"
+  value: 79 g/s of air
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#air (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-p-amb
+  text: "Design point: intake air pressure 101 kPa"
+  value: 101 kPa
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#p_amb (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-p-boost
+  text: "Design point: pressure after the compressor 160 kPa"
+  value: 160 kPa
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#p_boost (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-t-amb
+  text: "Design point: intake air temperature 15 °C"
+  value: 15 °C
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#t_amb (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-t-comp
+  text: "Design point: temperature after the compressor 67 °C"
+  value: 67 °C
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#t_comp (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-t-ic
+  text: "Design point: temperature after the intercooler 43 °C"
+  value: 43 °C
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#t_ic (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-t-exh
+  text: "Design point: temperature after the engine 900 °C"
+  value: 900 °C
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#t_exh (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-t-tout
+  text: "Design point: temperature after the turbine 800 °C"
+  value: 800 °C
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#t_tout (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-eta-c
+  text: "Design point, compressor: efficiency 78 %"
+  value: efficiency 78 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#eta_c (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-eta-t
+  text: "Design point, turbine: efficiency 91 %"
+  value: efficiency 91 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#eta_t (TurboTides run
+      R20261215-225133, design version v7, trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-low-speed
+  text: "Low engine speed: 52 % speed"
+  value: 52 % speed
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#low_speed (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-low-pr
+  text: "Low engine speed: pressure ratio 1.15"
+  value: pressure ratio 1.15
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#low_pr (design version v7, trust
+      settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-low-surge
+  text: "Low engine speed: surge margin 32 %"
+  value: surge margin 32 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#low_surge (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-low-power
+  text: "Low engine speed: 13 % of full-power work"
+  value: 13 % of full-power work
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#low_power (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-mid-speed
+  text: "Mid engine speed: 79 % speed"
+  value: 79 % speed
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#mid_speed (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-mid-eta
+  text: "Mid engine speed: efficiency 80 %"
+  value: efficiency 80 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#mid_eta (design version v7, trust
+      settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-full-rpm
+  text: "Full power: shaft speed 140,000 rpm"
+  value: 140,000 rpm
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#full_rpm (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-full-surge
+  text: "Full power: surge margin 70 %"
+  value: surge margin 70 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#full_surge (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-full-eta
+  text: "Full power: efficiency 78 %"
+  value: efficiency 78 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#full_eta (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-full-wg
+  text: "Full power: wastegate 60 % bypassed"
+  value: 60 % bypassed
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#full_wg (design version v7, trust
+      settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-low-wg
+  text: "Low engine speed: wastegate 55 % bypassed"
+  value: 55 % bypassed
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#low_wg (design version v7, trust
+      settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-full-back
+  text: "Full power: back pressure 153 kPa"
+  value: 153 kPa
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#full_back (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-full-teta
+  text: "Full power, turbine: efficiency 91 %"
+  value: efficiency 91 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#full_teta (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-over-speed
+  text: "Over-revved: 109 % speed"
+  value: 109 % speed
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#over_speed (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-over-eta
+  text: "Over-revved: efficiency 62 %"
+  value: efficiency 62 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#over_eta (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
+- id: turbocharger-matching-over-choke
+  text: "Over-revved, compressor: choke margin 4 %"
+  value: choke margin 4 %
+  source:
+    kind: facts
+    ref: episodes/turbocharger-matching/facts.json#over_choke (design version v7,
+      trust settled)
+    state: built
+  date: 2026-12-16
