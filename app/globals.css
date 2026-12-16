@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* The site's palette (docs/designs/presentations/atx-website-plan.md WSD8): the draft's deep navy, engineering blue
+   and cyan, white and light grey pages, dark slate text; dark sections in ATX's viewer tones so its screenshots sit
+   in them. The channel keeps its own graphite and signal red, used only in its own section (WSD25). */
+@theme {
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  --color-navy: #0b1f3a;
+  --color-navy-2: #12305a;
+  --color-blue: #1f5fa8;
+  --color-cyan: #1aa7c4;
+  --color-cyan-soft: #d7f1f7;
+  --color-cyan-ink: #0e7490; /* cyan for text on light backgrounds: 5.4:1 on white */
+  --color-highlight: #dcebfa;
+  --color-paper: #ffffff;
+  --color-mist: #f3f5f8;
+  --color-line: #dde3ea;
+  --color-slate: #1e293b;
+  --color-muted: #5b6676;
+
+  --color-viewer-bg: #14171c;
+  --color-viewer-panel: #1c2027;
+  --color-viewer-line: #2b313a;
+  --color-viewer-text: #e6e9ee;
+  --color-viewer-muted: #98a2b3;
+  --color-viewer-accent: #4da3ff;
+
+  --color-channel-graphite: #121417;
+  --color-channel-panel: #1b1f24;
+  --color-channel-steel: #c9d1d9;
+  --color-channel-red: #b3202e;
+}
+
+@layer base {
+  html {
+    color: var(--color-slate);
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.375rem;
+    padding: 0.6rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--color-cyan);
+    color: var(--color-navy);
+  }
+  .btn-primary:hover {
+    background: #3cbcd6;
+  }
+  .btn-ghost {
+    border: 1px solid currentColor;
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .prose-site {
+    max-width: 46rem;
+  }
+  .prose-site h2 {
+    font-size: 1.5rem;
+    font-weight: 650;
+    color: var(--color-navy);
+    margin: 2.25rem 0 0.75rem;
+    line-height: 1.25;
+  }
+  .prose-site h3 {
+    font-size: 1.15rem;
+    font-weight: 650;
+    color: var(--color-navy);
+    margin: 1.75rem 0 0.5rem;
+  }
+  .prose-site p,
+  .prose-site ul,
+  .prose-site ol {
+    margin: 0.75rem 0;
+  }
+  .prose-site ul {
+    list-style: disc;
+    padding-left: 1.3rem;
+  }
+  .prose-site ol {
+    list-style: decimal;
+    padding-left: 1.3rem;
+  }
+  .prose-site li {
+    margin: 0.3rem 0;
+  }
+  .prose-site a {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-site code {
+    background: var(--color-mist);
+    padding: 0 0.3rem;
+    border-radius: 0.25rem;
+    font-size: 0.92em;
+    overflow-wrap: anywhere;
+  }
+  .prose-site strong {
+    font-weight: 650;
+  }
+  .claim {
+    font-weight: 650;
+    color: var(--color-navy);
+  }
+}

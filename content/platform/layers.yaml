@@ -1,0 +1,26 @@
+# The platform's four layers, which are the draft's four pillars (atx-website-plan.md WSD30).
+# Sources: ATX's README.md (the layers table and "AI's role"), docs/designs/platform/atx-v1-design.md, DIS's README.
+- id: simulation
+  name: Physics-based simulation
+  part: With TurboTides
+  summary: >-
+    TurboTides' engine computes every engineering number on the platform: geometry, meshing, CFD, flow and thermal
+    networks, and the optimisers.
+- id: design
+  name: Engineering design
+  part: ATX
+  summary: >-
+    The design environment in the browser: one 3D viewport, the workflow from a CAD file or a requirement to an
+    optimised design, and every change an engineering command that is journaled and undoable.
+- id: intelligence
+  name: Engineering intelligence
+  part: DIS
+  summary: >-
+    The engineering memory across designs: design cases, knowledge and the links between them, searched by the
+    engineer and by the agent.
+- id: agentic
+  name: Agentic AI
+  part: The AI Turbo Engineer
+  summary: >-
+    The agent native to ATX: it plans, runs and explains the work with the engineer's own commands, asks before it
+    computes, and never produces an engineering number of its own.
