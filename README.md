@@ -18,6 +18,8 @@ decisions cited in the code (WSD1, WSD4, ...) are those of the site's design and
 | `content/claims.yaml` | Every figure the site states, with its source (WSD4) |
 | `content/media.yaml` | Every picture or model the site shows, with its source and whether it is cleared (WSD7) |
 | `content/legal/` | The uploader's privacy policy, terms and description (its own page, `/uploader`), kept for Google's review (WSD17) |
+| `content/videos/` | `videos.json`, the channel's public videos (written by `npm run fetch-videos`), and `meta.yaml`, each video's category, featured flag and pages (WSD9) |
+| `content/episodes/<slug>/` | A video's page, written by `npm run import-episode` from its upload package: metadata, transcript, its numbers as claims, and `youtube-links.txt` to paste on YouTube (WSD22-WSD24) |
 | `brand/` | The company's logo and the channel's video watermark, as the owner gave them ([brand/README.md](brand/README.md)) |
 | `app/` | The routes, one folder per page; `components/` holds the parts they share, `lib/` the loaders and checks |
 | `public/` | Files served as they are: `brand/` (the logo's web copies) and `media/` (cleared pictures and models) |
@@ -32,6 +34,26 @@ decisions cited in the code (WSD1, WSD4, ...) are those of the site's design and
 - **A picture:** put it under `public/media/`, add it to `content/media.yaml` with `cleared: true` once the owner has
   cleared it, and show it with `<Figure id="..." />`.
 - **Never** put an email address, an internal address or port, or a key in the repo. The build checks for them.
+
+## Videos
+
+The site shows only what the channel has **public**; nothing loads from YouTube until a visitor presses play.
+
+1. **The list.** `npm run fetch-videos` reads the channel's public feed and writes `content/videos/videos.json` and
+   each thumbnail under `public/videos/`. If the feed can't be read it keeps the committed list and says so. Add a
+   video to `content/videos/meta.yaml` to give it a category (`explained`, `technology`, `industry`,
+   `atx-in-action`), feature it on Home (`featured: true`) or list it on a page (`pages: [/products/atx]`).
+2. **A video's own page.** After making a video public in YouTube Studio:
+
+   ```powershell
+   npm run import-episode -- "D:\ATX_Turbo_Intelligence\videos\___uploaded___\<slug>" --products atx --solutions turbomachinery-design
+   ```
+
+   It refuses while `uploaded.json` says the video is private or unlisted. It writes `content/episodes/<slug>/` and
+   `public/episodes/<slug>/`; `--layers` (default `simulation,design`), `--facts` (when the episode's `facts.json`
+   isn't in the video plugin) and `--slug` change what it assumes. Paste `youtube-links.txt` into the video's
+   description and pinned comment. The Short is named on the page only once it is public too.
+3. Run `npm run fetch-videos` again, build, look, and commit.
 
 ## Building and checking
 

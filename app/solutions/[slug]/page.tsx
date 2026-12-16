@@ -5,7 +5,9 @@ import { PageHeader } from "@/components/Hero";
 import { LayersStrip } from "@/components/Layers";
 import { Mdx } from "@/components/Mdx";
 import { Section } from "@/components/Section";
+import { VideoStrip } from "@/components/VideoStrip";
 import { layers, solutions } from "@/lib/content";
+import { videosFor } from "@/lib/videos";
 
 export const dynamicParams = false;
 
@@ -37,6 +39,7 @@ export default async function Solution({ params }: { params: Promise<{ slug: str
         <Mdx source={p.body} />
       </Section>
       <Gallery ids={p.front.gallery} />
+      <VideoStrip items={videosFor(`/solutions/${p.slug}`)} title="Videos" tone="mist" />
       <CTA title={`See ${p.front.name} on your machine`} />
     </>
   );

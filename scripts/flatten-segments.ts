@@ -2,7 +2,7 @@
 // (out/platform/__next.platform/__PAGE__.txt), while the browser asks for one dot-joined name
 // (out/platform/__next.platform.__PAGE__.txt). A static host can't rewrite one into the other, so each nested file is
 // also written under its flat name; otherwise every link's prefetch is a 404 on GitHub Pages (WSD2, WSD13).
-import { copyFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
 
 const OUT = path.join(process.cwd(), "out");
@@ -34,4 +34,9 @@ function walk(dir: string) {
 }
 
 if (existsSync(OUT)) walk(OUT);
+
+// The video route's placeholder, made only while no episode is public (app/insights/videos/[slug]/page.tsx): a
+// static export needs one page per dynamic route, but the site serves none for it.
+const none = path.join(OUT, "insights", "videos", "_none");
+for (const f of [`${none}.html`, `${none}.txt`, none]) if (existsSync(f)) rmSync(f, { recursive: true, force: true });
 console.log(`segments: ${written} flat name${written === 1 ? "" : "s"} written`);

@@ -3,7 +3,7 @@
 // claim that doesn't exist or has no source, and a claim whose source isn't built - except inside <Vision>, where
 // each step shows its state (WSD28).
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
@@ -26,13 +26,25 @@ export const claimSchema = z.object({
 
 export type Claim = z.infer<typeof claimSchema>;
 
+/** The episodes' own registers, content/episodes/<slug>/claims.yaml, written by import-episode from each episode's
+ * facts.json (WSD22): their ids carry the episode's slug, so they never meet the site's. */
+export function episodeClaimFiles(root: string): string[] {
+  const dir = path.join(root, "episodes");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .map((d) => path.join(dir, d, "claims.yaml"))
+    .filter((f) => existsSync(f));
+}
+
 export function loadClaims(file = path.join(CONTENT, "claims.yaml")): Map<string, Claim> {
-  const data = existsSync(file) ? parseYaml(readFileSync(file, "utf8")) ?? [] : [];
-  const list = z.array(claimSchema).parse(data);
   const map = new Map<string, Claim>();
-  for (const c of list) {
-    if (map.has(c.id)) throw new Error(`claims.yaml: claim "${c.id}" is listed twice`);
-    map.set(c.id, c);
+  for (const f of [file, ...episodeClaimFiles(path.dirname(file))]) {
+    const data = existsSync(f) ? parseYaml(readFileSync(f, "utf8")) ?? [] : [];
+    const rel = path.relative(path.dirname(file), f);
+    for (const c of z.array(claimSchema).parse(data)) {
+      if (map.has(c.id)) throw new Error(`${rel}: claim "${c.id}" is listed twice`);
+      map.set(c.id, c);
+    }
   }
   return map;
 }
@@ -79,7 +91,9 @@ function visionLines(text: string): Set<number> {
 }
 
 // Front-matter and YAML fields that hold names, paths and numbers that aren't claims.
-const EXEMPT_KEYS = new Set(["sources", "order", "layers", "image", "gallery", "href", "locale", "id"]);
+const EXEMPT_KEYS = new Set([
+  "sources", "order", "layers", "image", "gallery", "href", "locale", "id", "youtube_id", "category", "pages", "article",
+]);
 
 /** The prose string values of parsed YAML, skipping fields that hold names, paths and orders. */
 function stringValues(data: unknown): string[] {
@@ -108,7 +122,8 @@ export function checkClaims(contentRoot = CONTENT, claimsFile = path.join(conten
     return [{ file: claimsFile, line: 0, message: String(e instanceof Error ? e.message : e) }];
   }
   for (const file of contentFiles(contentRoot)) {
-    if (path.resolve(file) === path.resolve(claimsFile)) continue;
+    // a register is the claims, not prose: the site's and each episode's
+    if (path.resolve(file) === path.resolve(claimsFile) || path.basename(file) === "claims.yaml") continue;
     const rel = path.relative(process.cwd(), file);
     const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
     if (/\.ya?ml$/.test(file)) {

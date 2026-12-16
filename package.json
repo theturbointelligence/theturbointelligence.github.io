@@ -16,7 +16,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "serve": "serve out -l 8731"
+    "serve": "serve out -l 8731",
+    "import-episode": "tsx scripts/import-episode.ts",
+    "fetch-videos": "tsx scripts/fetch-videos.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -40,6 +42,7 @@
     "eslint-config-next": "^16.5.2",
     "postcss": "^8.5.35",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",

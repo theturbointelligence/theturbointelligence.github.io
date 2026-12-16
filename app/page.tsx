@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LinkCard } from "@/components/Card";
 import { CTA } from "@/components/CTA";
 import { media } from "@/components/Figure";
@@ -6,8 +7,10 @@ import { Hero } from "@/components/Hero";
 import { LayersDiagram } from "@/components/Layers";
 import { Mdx } from "@/components/Mdx";
 import { Section } from "@/components/Section";
+import { VideoStrip } from "@/components/VideoStrip";
 import { layers, page, products, solutions } from "@/lib/content";
 import { site } from "@/lib/site";
+import { libraryItems } from "@/lib/videos";
 
 const home = page("home");
 const still = media().get("impeller-still")!;
@@ -18,6 +21,9 @@ export const metadata: Metadata = { title: { absolute: home.front.title }, descr
 // (draft §5). The uploader's description is on its own page, /uploader, not here (the owner, 2026-12-15).
 export default async function Home() {
   const s = home.front.sections;
+  // the featured videos first, then the latest (WSD25); none until the channel has a public video
+  const vids = libraryItems().filter((v) => !v.short);
+  const shown = [...vids.filter((v) => v.featured), ...vids.filter((v) => !v.featured)];
   return (
     <>
       <Hero eyebrow={home.front.eyebrow} headline={home.front.headline ?? home.front.title} lead={home.front.lead} actions={home.front.actions}>
@@ -59,11 +65,12 @@ export default async function Home() {
           <h2 className="mt-2 text-2xl font-light tracking-wide text-paper md:text-3xl">{s.channel?.title}</h2>
           {s.channel?.lead && <p className="mt-3 max-w-3xl">{s.channel.lead}</p>}
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="/insights/videos" className="btn border-l-4 border-channel-red bg-channel-panel text-paper">Watch engineering videos</a>
+            <Link href="/insights/videos" className="btn border-l-4 border-channel-red bg-channel-panel text-paper">Watch engineering videos</Link>
             <a href={site.channel.subscribe} className="btn btn-ghost text-paper">Follow the channel</a>
           </div>
         </div>
       </section>
+      <VideoStrip items={shown} title={s.videos?.title ?? "Engineering videos"} lead={s.videos?.lead} />
       {home.body.trim() && (
         <Section>
           <Mdx source={home.body} />
