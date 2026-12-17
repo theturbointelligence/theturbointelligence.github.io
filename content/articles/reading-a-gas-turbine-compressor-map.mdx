@@ -1,0 +1,102 @@
+---
+title: "Reading a gas turbine compressor's map: corrected speed, surge, choke and the weather"
+description: How an axial compressor's map is read, why its axes are corrected, and how a warm day moves a fixed-speed gas turbine between surge and choke - with a solved industrial gas turbine as the example.
+kind: article
+date: 2026-12-17
+summary: An axial compressor's map, read through a solved industrial gas turbine - why its axes are corrected, how its lines differ from a radial wheel's, and how the weather moves its operating point between surge and choke.
+video: gas-turbine-ambient
+products: [atx]
+solutions: [turbomachinery-design]
+layers: [simulation, design]
+---
+
+A gas turbine's compressor is read on its map like any other: where it can run, how well it runs there, and how close
+it comes to its limits. An industrial unit driving a generator adds one twist. Its shaft speed is fixed, and what
+moves its compressor across the map is the weather. This article reads the solved map of the axial compressor in
+[the gas turbine case](/insights/articles/gas-turbine-hot-day), and notes where it differs from
+[a turbocharger's radial map](/insights/articles/reading-a-compressor-map).
+
+## What the stages do
+
+The case's compressor is axial: ten stages, each a rotor of moving blades with a stator of fixed vanes behind it. The
+rotor does work on the air by changing its swirl, and the work on each kilogram is the blade speed multiplied by that
+change, the Euler turbomachinery relation in words. The stator turns the flow back towards the axis and slows it,
+turning velocity into pressure. Each stage adds a modest rise, and the overall pressure ratio is the product of the stages' ratios: at the rated condition, a <Claim id="gas-turbine-ambient-pr" />, and the compressor runs at <Claim id="gas-turbine-ambient-eta-c" />.
+
+A radial wheel reaches its pressure in one stage by carrying the air outwards to a large radius. An axial compressor
+gets there by stacking stages, and each stage's blades work close to the point where the slowed flow would separate
+from them. That is why its map is narrower, as the next sections show.
+
+## Why the axes are corrected
+
+<Figure id="gt-corrected-speed" showAlt />
+
+A compressor responds to its blade speed relative to the speed of sound in the air it draws, and that sound speed
+rises with temperature. So its map is drawn in corrected quantities. Corrected speed is the shaft speed scaled by the
+square root of the standard temperature over the actual inlet temperature. Corrected flow scales the air flow for
+the inlet's temperature and pressure. With both, one map describes the compressor in any weather, and each speed line
+is one corrected speed.
+
+For a fixed-speed unit this matters at once. The case's shaft turns at <Claim id="gas-turbine-ambient-rpm" /> whatever the weather, but over the site's range, from <Claim id="gas-turbine-ambient-amb-cold" /> to <Claim id="gas-turbine-ambient-amb-hot" />, its corrected speed falls from <Claim id="gas-turbine-ambient-nc-cold" /> to <Claim id="gas-turbine-ambient-nc-hot" />. On a hot day the compressor behaves as if it were turning more slowly.
+
+## The speed lines and the contours
+
+<Figure id="gt-map-lines" showAlt />
+
+- **The horizontal axis** is the corrected air flow, as a share of the design flow.
+- **The vertical axis** is the pressure ratio, outlet pressure over inlet pressure.
+- **Each speed line** is one corrected speed, here four around the design speed. On a solved map each is solved
+  point by point.
+- **The efficiency contours** join points of equal efficiency, interpolated between the solved points.
+
+Two things set this map apart from a radial wheel's. Its speed lines are flat across most of their flow and then
+drop almost vertically: each line passes only a narrow range of flow, and a step in corrected speed moves that range
+markedly. And on this compressor the efficiency is highest close to the choke edge, falling towards the low-flow end
+of each line, where a radial wheel's best efficiency sat near the middle of its map.
+
+## Surge and choke, and how they were found
+
+<Figure id="gt-map-limits" showAlt />
+
+- **Choke** is the flow limit reached when the narrowest passage runs at the speed of sound. Each line falls steeply
+  there; beyond it, a lower back pressure yields almost no further flow, only a lower pressure ratio.
+- **Surge** is the flow reversal at the compressor's stability limit: the blades stall, and the pressure built up
+  behind them drives the flow backwards.
+
+Read how a map's surge line was obtained before trusting a margin measured to it. In this case it is read from the
+solved lines: it is drawn where each line, past its peak, reaches its lowest pressure ratio. Beyond that point the
+model's points climb again, in a region no compressor reaches, so the case takes it as the limit. A model that flags
+stall itself would draw the line from that flag instead.
+
+Surge margin is the share by which the flow could fall, at constant corrected speed, before surge. Choke margin is the
+share by which it could still rise before choke.
+
+## Where the weather puts the operating point
+
+<Still episode="gas-turbine-ambient" frame="frame-420" />
+
+The case solved the unit at eight ambient temperatures, at the fixed shaft speed and full firing temperature, with the air flow free to balance the compressor and the turbine. Each dot is one solved condition. As the air warms the point moves down the map onto lower speed lines, passing less air at a lower pressure ratio: a <Claim id="gas-turbine-ambient-pr" /> when rated, a <Claim id="gas-turbine-ambient-pr-hot" /> on the hottest day.
+
+The points sit on the flat part of each line, at <Claim id="gas-turbine-ambient-eta-iso" /> at the standard condition and <Claim id="gas-turbine-ambient-eta-hot" /> on the hottest day, below the contours of best efficiency near the choke edge.
+
+<Still episode="gas-turbine-ambient" frame="frame-540" />
+
+Read across the range, the margins move in opposite directions. The choke margin opens, from <Claim id="gas-turbine-ambient-choke-cold" /> at the coolest point to <Claim id="gas-turbine-ambient-choke-hot" /> on the hottest day; the surge margin narrows, from <Claim id="gas-turbine-ambient-surge-iso" /> at the standard condition to <Claim id="gas-turbine-ambient-surge-hot" />. Choke is the nearer limit on cool days, surge on the hottest. On a turbojet the throttle moves the point along its operating line; on a fixed-speed unit at full firing temperature, the weather does.
+
+## The turbine's map
+
+<Figure id="gt-turbine-map" showAlt />
+
+The turbine's map plots the gas flow against the expansion ratio. Its lines rise steeply at low expansion ratios and then level off: past that point the turbine passes a fixed corrected flow, whatever the expansion ratio. Its inlet is held at the firing temperature, so its own corrected speed does not change with the weather, and the unit's points stay on one line. Only the expansion ratio moves, from <Claim id="gas-turbine-ambient-tpr-iso" /> at the standard condition to <Claim id="gas-turbine-ambient-tpr-hot" /> on the hottest day.
+
+The turbine's flow is what places the compressor's points. A turbine sized to pass more flow would move them towards
+the compressor's best contours, at the cost of choke margin on cool days. And the turbine's map bounds the case too: below <Claim id="gas-turbine-ambient-amb-cold" /> its expansion ratio would pass the end of its solved map, so colder days are not examined.
+
+## Solved, not drawn
+
+A map is only as good as the points behind it. In the case, the unit's network was built in [ATX](/products/atx)
+from a gas turbine template and its rated condition solved; the compressor and the turbine were each designed by the
+axial module for that duty, and their maps solved across their speed ranges; the unit was then solved at each
+ambient temperature. The two axial designs are early ones, not yet checked against tests. The
+[video](/insights/videos/gas-turbine-ambient) adds the map's layers one at a time: the speed lines, the contours, the
+surge line, the choke edge and the solved points.
