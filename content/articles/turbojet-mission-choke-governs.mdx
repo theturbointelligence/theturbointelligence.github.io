@@ -1,0 +1,88 @@
+---
+title: "A turbojet across its mission: where its compressor runs, and why choke governs"
+description: A small single-shaft turbojet solved at its mission points from ground idle to take-off - its compressor keeps a wide surge margin, and its choke margin closes as the throttle opens.
+kind: case-study
+date: 2026-12-17
+summary: Across its mission the turbojet's compressor stays between surge and choke. Its surge margin stays wide throughout; its choke margin closes as the throttle opens, so choke governs the match.
+video: turbojet-case
+products: [atx, ffs]
+solutions: [turbomachinery-design, thermal-and-flow-networks]
+layers: [simulation, design]
+---
+
+A single-shaft turbojet compresses air, burns fuel in it, and expands the hot gas through a turbine and a nozzle to
+make thrust. An engine is sized at one condition, but it flies a mission. This case follows one small turbojet from
+ground idle to take-off, and asks where its compressor operates on its map, and whether surge or choke bounds it.
+
+<Video episode="turbojet-case" />
+
+## The design point
+
+The engine is sized for sea-level air at rest, with the shaft at full design speed. There the compressor takes in <Claim id="turbojet-case-design-flow" /> of air and compresses it at a <Claim id="turbojet-case-pr" />. The shaft turns at <Claim id="turbojet-case-design-rpm" />, and the combustor heats the gas to <Claim id="turbojet-case-tit" /> before it reaches the turbine. At these conditions the compressor runs at <Claim id="turbojet-case-c-eta" /> and the turbine at <Claim id="turbojet-case-t-eta" />.
+
+<Still episode="turbojet-case" frame="frame-60" />
+
+## Three limits
+
+Three limits bound the design. The turbine blades tolerate only a limited gas temperature. The compressor must stay
+stable, clear of surge. And every passage passes only a limited flow, so the compressor must stay clear of choke.
+The design point fixes the size of each machine, and every other condition the engine meets follows from that
+choice. The question is whether the engine respects all three limits away from its design point, at every condition
+of its mission.
+
+The cutaway shows the general arrangement of a single-shaft turbojet with axial stages. The machines solved in the
+case are single radial stages that do the same work: the compressor's rotor and stator raise the air's pressure, and
+the turbine, on the same shaft, extracts the work that drives it.
+
+<Still episode="turbojet-case" frame="frame-200" />
+
+## One shaft, one operating line
+
+The engine does not choose its operating point freely. The compressor and the turbine share a shaft and pass the
+same flow, and the nozzle sets the pressure behind the turbine. Together these conditions fix one operating line on
+the compressor's map. The model solved it at the mission's points, at sea level and in low, slow flight. The line
+climbs the map with shaft speed, and runs on the high-flow side of each speed line's best efficiency, towards choke.
+
+<Still episode="turbojet-case" frame="frame-440" />
+
+Thrust is given here as a share of take-off thrust, and fuel flow as a share of take-off fuel flow.
+
+- **Ground idle.** The shaft turns at <Claim id="turbojet-case-idle-speed" />, the gas reaches the turbine at <Claim id="turbojet-case-idle-tit" />, and the engine gives <Claim id="turbojet-case-idle-thrust" />.
+- **Approach.** At <Claim id="turbojet-case-approach-speed" />, in slow flight, the engine gives <Claim id="turbojet-case-approach-thrust" />.
+- **Descent.** The shaft turns faster than at ground idle, at <Claim id="turbojet-case-descent-speed" />, yet the engine gives less: <Claim id="turbojet-case-descent-thrust" />. The point lies at altitude, in forward flight, where the air is thinner and ram drag, the momentum of the incoming air, is charged against the jet.
+- **Cruise.** At <Claim id="turbojet-case-cruise-speed" /> the engine gives <Claim id="turbojet-case-cruise-thrust" /> for <Claim id="turbojet-case-cruise-fuel" />.
+- **Climb.** In forward flight, at a slightly lower turbine temperature than take-off, the engine gives <Claim id="turbojet-case-climb-thrust" />.
+- **Take-off.** The shaft turns at <Claim id="turbojet-case-to-speed" />, the compressor works at a <Claim id="turbojet-case-to-pr" />, and the gas reaches the turbine at <Claim id="turbojet-case-to-tit" />.
+
+<Still episode="turbojet-case" frame="frame-500" />
+
+Even take-off sits below the design point: the shaft at <Claim id="turbojet-case-to-speed" /> rather than full design speed. Against turbine inlet temperature, thrust rises with temperature, except where altitude and flight speed take their share, as at the descent point.
+
+## The finding: choke governs
+
+Surge margin is the share by which the flow can fall, at constant speed, before surge. Choke margin is the share by
+which it can still rise before choke.
+
+The surge margin narrows as the throttle comes back, from <Claim id="turbojet-case-to-surge" /> at take-off and <Claim id="turbojet-case-cruise-surge" /> at cruise to <Claim id="turbojet-case-idle-surge" /> at ground idle, and it stays wide throughout. The choke margin does the opposite: from <Claim id="turbojet-case-idle-choke" /> at ground idle, it closes to <Claim id="turbojet-case-to-choke" /> at take-off.
+
+<Still episode="turbojet-case" frame="frame-580" />
+
+At turbine temperatures above take-off's, the model places the compressor beyond its solved map, towards choke, so the
+case does not extend there. In this match choke, not surge, bounds the compressor: a design that asks more of this
+engine would start from its choke margin.
+
+Along the line the compressor holds its design efficiency, <Claim id="turbojet-case-to-eta" /> at take-off and <Claim id="turbojet-case-idle-eta" /> at ground idle, though the solved points lie to the right of each speed line's best efficiency.
+
+## What the model leaves out
+
+The model is simplified, and the case says where. It treats the combustor as a heater on air, without the fuel's
+mass, and it omits turbine cooling, bleeds and intake losses. It settles the line only near the top of the speed range, between <Claim id="turbojet-case-idle-speed" /> and <Claim id="turbojet-case-to-speed" />, so its ground-idle point lies well above a production engine's idle. The engine and the aircraft in the video are illustrative, sized neither to each other nor to the case's design.
+
+## How it was solved
+
+In ATX, the engine's network was built from a turbojet template, and its design point solved. The compressor and the
+turbine were each designed at meanline level for that duty, and their maps solved across their speed ranges. The
+operating line was then solved at each mission point. Every number on this page is one of those solved results;
+hover a number for its source's state and date, and see the [video's page](/insights/videos/turbojet-case) for its
+chapters and transcript. The same two limits along an engine's operating line are the subject of the
+[turbocharger case](/insights/articles/turbocharger-surge-or-choke).

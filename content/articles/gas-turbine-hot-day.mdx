@@ -1,0 +1,101 @@
+---
+title: "A gas turbine on a hot day: the power it loses, and how its compressor's margins move"
+description: A single-shaft industrial gas turbine solved across its site's ambient range at a fixed shaft speed and full firing temperature - its power and efficiency fall as the air warms, its choke margin opens and its surge margin narrows.
+kind: case-study
+date: 2026-12-17
+summary: At a fixed shaft speed and full firing temperature, the unit loses power and efficiency steadily as its intake air warms. Its compressor stays between surge and choke throughout - close to choke on cool days, closer to surge on the hottest.
+video: gas-turbine-ambient
+products: [atx, ffs]
+solutions: [turbomachinery-design, thermal-and-flow-networks]
+layers: [simulation, design]
+---
+
+A single-shaft industrial gas turbine drives its generator at one fixed speed, and its rating is stated for one
+standard day. Its site's air is not standard. This case asks how much of its output the unit loses as its intake air
+warms, and how its compressor's margins move.
+
+<Video episode="gas-turbine-ambient" />
+
+## The rated condition
+
+The unit drives its generator through a gearbox, so its shaft turns at <Claim id="gas-turbine-ambient-rpm" /> whatever the load or the weather. Its rating is stated at the standard ambient condition, <Claim id="gas-turbine-ambient-amb-iso" /> at sea-level pressure.
+
+There the compressor draws <Claim id="gas-turbine-ambient-air" /> and compresses it at a <Claim id="gas-turbine-ambient-pr" />, which heats it to <Claim id="gas-turbine-ambient-t-comp" />. The combustor heats the gas to <Claim id="gas-turbine-ambient-tit" />, and the exhaust leaves the turbine at <Claim id="gas-turbine-ambient-t-exh" />. The turbine delivers <Claim id="gas-turbine-ambient-turb" />, <Claim id="gas-turbine-ambient-comp-share" />, and <Claim id="gas-turbine-ambient-net" /> remains for the generator. The compressor runs at <Claim id="gas-turbine-ambient-eta-c" /> and the turbine at <Claim id="gas-turbine-ambient-eta-t" />.
+
+<Still episode="gas-turbine-ambient" frame="frame-40" />
+
+## The machine
+
+The station is illustrative, drawn for the case. Air enters through the filter house on the roof, which removes dust
+and moisture before it can reach the blades, and a duct carries it down to the inlet plenum around the front of the
+machine. Inlet guide vanes set the angle at which it meets the compressor's ten stages, each a rotor of moving blades
+with a stator of fixed vanes behind it; the blades shorten towards the back, because the denser air needs less
+annulus area. The annular combustor sits inside the pressure casing, and the turbine's six stages extract the gas's
+energy as work on the shaft, their blades lengthening as the gas expands. The same shaft drives the compressor
+directly and runs forward through the gearbox to the generator.
+
+<Still episode="gas-turbine-ambient" frame="frame-120" />
+
+## Why a hot day costs power
+
+The unit produces power because expansion returns more work than compression costs. Compressing air takes work;
+heating it at nearly constant pressure increases its volume; expanding the hot gas through the turbine then recovers
+more work than the compressor absorbed, and the difference is the net power.
+
+Ambient temperature acts on the first step. The work needed to compress each kilogram of air rises with its inlet
+temperature, while the turbine, fed gas at the same firing temperature, returns a similar work per kilogram. On a hot
+day the compressor takes a larger share of the turbine's work, and less remains for the generator.
+
+<Still episode="gas-turbine-ambient" frame="frame-240" />
+
+A compressor responds to its blade speed relative to the speed of sound in the air it draws, and that sound speed
+rises with temperature. Engineers therefore use corrected speed: the shaft speed scaled by the square root of the
+standard temperature over the actual inlet temperature. At a fixed shaft speed, a hotter day means a lower corrected
+speed. With the flow corrected too, one map describes the compressor in any weather, and warmer air moves it onto a
+lower speed line, which passes less air at a lower pressure ratio.
+
+## Across the site's range
+
+Over a year the site's air ranges from <Claim id="gas-turbine-ambient-amb-cold" /> to <Claim id="gas-turbine-ambient-amb-hot" />, and the unit is expected to run at full firing temperature throughout. The model solved it at eight ambient temperatures, at the fixed shaft speed and full firing temperature, with the air flow free to balance the two machines.
+
+<Still episode="gas-turbine-ambient" frame="frame-420" />
+
+As the air warms the corrected speed falls, from <Claim id="gas-turbine-ambient-nc-cold" /> at the coolest point to <Claim id="gas-turbine-ambient-nc-hot" /> at the hottest, and the operating point moves down the map. The compressor, at a <Claim id="gas-turbine-ambient-pr" /> when rated, works at a <Claim id="gas-turbine-ambient-pr-hot" /> on the hottest day. The turbine's own corrected speed does not change, because its inlet is held at the firing temperature; its expansion ratio falls, from <Claim id="gas-turbine-ambient-tpr-iso" /> at the standard condition to <Claim id="gas-turbine-ambient-tpr-hot" /> on the hottest day.
+
+## The power the operator sees
+
+Net power falls steadily as the air warms: <Claim id="gas-turbine-ambient-p-cold" /> at <Claim id="gas-turbine-ambient-amb-cold" />, <Claim id="gas-turbine-ambient-p-30" /> at <Claim id="gas-turbine-ambient-amb-30" />, and <Claim id="gas-turbine-ambient-p-hot" /> at <Claim id="gas-turbine-ambient-amb-hot" />.
+
+<Still episode="gas-turbine-ambient" frame="frame-480" />
+
+The unit's efficiency, its net power over the heat the fuel releases, falls with it: <Claim id="gas-turbine-ambient-eff-iso" /> at the standard condition, <Claim id="gas-turbine-ambient-eff-hot" /> on the hottest day. The fuel flow falls less than the power does, to <Claim id="gas-turbine-ambient-heat-hot" />.
+
+The cause is the one the physics predicts. The compressor's share of the turbine's work rises: <Claim id="gas-turbine-ambient-share-iso" /> at the standard condition, <Claim id="gas-turbine-ambient-share-hot" /> on the hottest day. Less air passes, each kilogram costs more to compress, and the generator receives the difference.
+
+## The margins move apart
+
+Surge margin is the share by which the flow could fall, at constant corrected speed, before surge; the case measures
+it to each speed line's lowest pressure ratio past its peak. Choke margin is the share by which the flow could still
+rise before choke.
+
+As the air warms the two margins move in opposite directions. The choke margin opens, from <Claim id="gas-turbine-ambient-choke-cold" /> at the coolest point and <Claim id="gas-turbine-ambient-choke-iso" /> at the standard condition to <Claim id="gas-turbine-ambient-choke-hot" /> on the hottest day. The surge margin narrows, from <Claim id="gas-turbine-ambient-surge-iso" /> at the standard condition to <Claim id="gas-turbine-ambient-surge-hot" /> on the hottest day. Choke is the nearer limit on cool days; on the hottest day, surge is.
+
+<Still episode="gas-turbine-ambient" frame="frame-540" />
+
+On this compressor the efficiency is highest close to the choke edge. The solved points lie on the flat part of each speed line, at <Claim id="gas-turbine-ambient-eta-iso" /> at the standard condition and <Claim id="gas-turbine-ambient-eta-hot" /> on the hottest day, below those best contours. A turbine sized to pass more flow would move the line towards them, at the cost of choke margin on cool days.
+
+## What the model leaves out
+
+The model is simplified, and the case says where. It treats the combustor as a heater on air, without the fuel's
+mass, and it omits turbine cooling flows and the inlet and exhaust losses. The two axial designs behind its maps are
+early ones, not yet checked against tests, and the surge line is read from the compressor's solved lines rather than
+flagged by the model. Below <Claim id="gas-turbine-ambient-amb-cold" /> the turbine's expansion ratio would pass the end of its solved map, so the case begins there; colder days are not examined.
+
+## How it was solved
+
+In ATX, the unit's network was built from a gas turbine template, and its rated condition solved. The compressor and
+the turbine were each designed by the axial module for that duty, and their maps solved across their speed ranges.
+The unit was then solved at each ambient temperature. Every number on this page is one of those solved results;
+hover a number for its source's state and date, and see the [video's page](/insights/videos/gas-turbine-ambient) for
+its chapters and transcript. The compressor's two limits along an engine's operating line are examined, for a small
+turbojet, in the [turbojet case](/insights/articles/turbojet-mission-choke-governs).
