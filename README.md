@@ -94,9 +94,10 @@ untouched, so the uploader's pages that Google reviews never break.
    Cloud Firestore, register a web app, enforce App Check with reCAPTCHA Enterprise, install the "Trigger Email from
    Firestore" extension, then `firebase deploy --only firestore:rules,functions` from `firebase/`, which asks for
    `NOTIFY_TO`; set `FIREBASE_CONFIG` and `APPCHECK_KEY` below.)
-2. **Analytics** (optional): a GA4 property with a web stream for the site's address.
+2. **Analytics**: the GA4 property's web stream for the site's address; its measurement id is `ga4` in `lib/site.ts`
+   (a `GA4_ID` variable overrides it).
 3. **The repository's variables** (Settings > Secrets and variables > Actions > Variables): `FIREBASE_CONFIG` (the web
-   app's configuration as JSON), `APPCHECK_KEY`, `GA4_ID`. The privacy policy's website section names only what is
+   app's configuration as JSON), `APPCHECK_KEY`, and `GA4_ID` only to override `lib/site.ts`. The privacy policy's website section names only what is
    set.
 4. **Pages' source**: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 5. **Push `main`.** The workflow's run publishes within a few minutes; `/privacy.html` and `/terms.html` keep their
