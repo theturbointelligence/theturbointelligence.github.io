@@ -19,6 +19,9 @@ export const site = {
   // request to the company's address, which is set in Formspree's dashboard and never in this repository. The id is
   // public by design: it is in every page that has the form.
   formspree: "mbgykreo",
+  // The site's GA4 web stream (the owner, 2026-12-16), loaded only after the visitor consents (WSD11). A measurement
+  // id is public by design: it is in every page that loads GA4.
+  ga4: "G-6D933THBPL",
   // The company's introduction and mission, written once so About, Home, the footer and the Organization data read
   // the same (WSD28).
   intro:

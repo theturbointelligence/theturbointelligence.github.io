@@ -21,5 +21,7 @@ export const services = {
   firebase: firebaseConfig(),
   // the reCAPTCHA Enterprise site key App Check uses
   appCheckKey: process.env.NEXT_PUBLIC_APPCHECK_KEY ?? "",
-  ga4: process.env.NEXT_PUBLIC_GA4_ID ?? "",
+  // the GA4 measurement id; a non-empty build variable overrides the one in lib/site.ts (the workflow passes an unset
+  // repository variable as an empty string, hence || and not ??)
+  ga4: process.env.NEXT_PUBLIC_GA4_ID || site.ga4,
 };

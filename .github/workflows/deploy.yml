@@ -6,7 +6,7 @@
 # by design; with one unset, that part of the site stays off (lib/services.ts):
 #   FIREBASE_CONFIG  the Firebase web app's configuration, as JSON
 #   APPCHECK_KEY     the reCAPTCHA Enterprise site key App Check uses
-#   GA4_ID           the GA4 measurement id (G-...)
+#   GA4_ID           the GA4 measurement id (G-...); unset, the one in lib/site.ts is used
 name: Deploy
 
 on:
