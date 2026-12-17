@@ -10,7 +10,8 @@ function pages(dir = "out", base = ""): string[] {
   return readdirSync(dir).flatMap((n) => {
     const f = path.join(dir, n);
     if (statSync(f).isDirectory()) return n.startsWith("_") || n.startsWith("__") ? [] : pages(f, `${base}/${n}`);
-    if (!n.endsWith(".html") || n === "404.html" || n === "_not-found.html") return [];
+    // Search Console's ownership file (public/google<token>.html) is served, but it is not a page
+    if (!n.endsWith(".html") || n === "404.html" || n === "_not-found.html" || /^google[0-9a-f]+\.html$/.test(n)) return [];
     const p = `${base}/${n.replace(/\.html$/, "")}`;
     return [p === "/index" ? "/" : ["/privacy", "/terms"].includes(p) ? `${p}.html` : p];
   });
