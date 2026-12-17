@@ -11,7 +11,7 @@ export function pages(): string[] {
       const full = path.join(dir, name);
       if (statSync(full).isDirectory()) {
         if (name !== "_next") walk(full);
-      } else if (name.endsWith(".html") && !["404.html", "_not-found.html"].includes(name)) {
+      } else if (name.endsWith(".html") && !["404.html", "_not-found.html"].includes(name) && !/^google[0-9a-f]+\.html$/.test(name) /* Search Console's file */) {
         const rel = path.relative(OUT, full).replace(/\\/g, "/");
         out.push(rel === "index.html" ? "/" : `/${rel.replace(/\.html$/, "")}`);
       }
