@@ -21,6 +21,23 @@ for (const width of WIDTHS) {
   });
 }
 
+test("the header keeps the company's name and every control on one line, at every width", async ({ page }) => {
+  for (const width of [...WIDTHS, 1023, 640]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const lines = await page.$$eval("header a, header summary, header input", (els) =>
+      els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => {
+        const r = e.getBoundingClientRect();
+        const line = parseFloat(getComputedStyle(e).lineHeight) || r.height;
+        return { what: e.textContent?.trim() || e.getAttribute("aria-label") || e.tagName, wraps: r.height > line * 1.5 + 20 };
+      }));
+    expect(lines.filter((l) => l.wraps), `${width} px`).toEqual([]);
+    const name = await page.locator('header a[href="/"] span').boundingBox();
+    const line = await page.locator('header a[href="/"] span').evaluate((e) => parseFloat(getComputedStyle(e).lineHeight));
+    expect(name!.height, `the name at ${width} px`).toBeLessThan(line * 1.5);
+  }
+});
+
 test("every internal link resolves, anchors included", async ({ page }) => {
   for (const p of ALL) {
     await page.goto(p);
