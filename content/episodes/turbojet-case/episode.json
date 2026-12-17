@@ -1,0 +1,108 @@
+{
+  "slug": "turbojet-case",
+  "youtube_id": "rZO0xjVWMIM",
+  "title": "Turbojet Compressor Matching: Surge and Choke on the Operating Line",
+  "description": "A small single-shaft turbojet examined from its design point across a flight mission, to determine where its compressor operates and whether surge or choke bounds it.\n\nThe case covers the engine's design point, its arrangement and the physics of compression and expansion, then the compressor's and turbine's solved maps, with the compressor's efficiency drawn as contours between its solved points, and the operating line at seven mission points, from ground idle to take-off, at sea level and in low, slow flight. The design point, the maps and every operating point were solved with an engineering model of the engine and its machines.\n\nThis case covers:\n- The design point: pressure ratio, turbine inlet temperature, shaft speed and air flow\n- How the compressor and turbine are arranged on one shaft, and the flow path through the engine\n- How a rotor's change in swirl sets its work, and how the map records it\n- Surge and choke as the compressor's two limits, and the solved operating line between them\n- Efficiency and margins along the line, and what the model leaves out\n- The finding: the operating line keeps a wide surge margin but approaches choke as power rises\n\nThe engine and the aircraft are simplified and illustrative: the cutaway shows the general arrangement of a single-shaft turbojet, the aircraft is in the style of a modern single-engine fighter, and neither is sized to the other or to the case's design.\n\n#turbomachinery #engineeringsimulation #gasturbine\n\n0:00 Overview\n0:30 The design challenge\n1:44 The machine\n3:50 The governing physics\n5:58 Simulation results\n8:57 Engineering assessment\n10:17 Conclusion\n\nNumbers: a one-dimensional gas-turbine cycle model of an illustrative small turbojet (solved 2026-12-15).\n\nFollow The Turbo Intelligence for further engineering cases: https://www.youtube.com/@TheTurboIntelligence?sub_confirmation=1",
+  "published": "2026-12-17T01:09:56+00:00",
+  "duration_s": 696.3333,
+  "chapters": [
+    {
+      "t_s": 0,
+      "title": "Overview"
+    },
+    {
+      "t_s": 30,
+      "title": "The design challenge"
+    },
+    {
+      "t_s": 104,
+      "title": "The machine"
+    },
+    {
+      "t_s": 230,
+      "title": "The governing physics"
+    },
+    {
+      "t_s": 358,
+      "title": "Simulation results"
+    },
+    {
+      "t_s": 537,
+      "title": "Engineering assessment"
+    },
+    {
+      "t_s": 617,
+      "title": "Conclusion"
+    }
+  ],
+  "short_id": "Fhm_ZsYcndU",
+  "short_poster": "episodes/turbojet-case/short.webp",
+  "layers": [
+    "simulation",
+    "design"
+  ],
+  "products": [
+    "atx",
+    "ffs"
+  ],
+  "solutions": [
+    "turbomachinery-design",
+    "thermal-and-flow-networks"
+  ],
+  "thumbnail": "episodes/turbojet-case/thumbnail.webp",
+  "stills": [
+    {
+      "file": "episodes/turbojet-case/frame-60.webp",
+      "alt": "The turbojet's cutaway, with the combustor between its compressor and turbine"
+    },
+    {
+      "file": "episodes/turbojet-case/frame-200.webp",
+      "alt": "The turbine on the shaft it shares with the compressor, its power balancing the compressor's"
+    },
+    {
+      "file": "episodes/turbojet-case/frame-300.webp",
+      "alt": "The single-shaft turbojet from its intake, the flow passing through its stages"
+    },
+    {
+      "file": "episodes/turbojet-case/frame-440.webp",
+      "alt": "The compressor's map with the solved operating line from ground idle to take-off"
+    },
+    {
+      "file": "episodes/turbojet-case/frame-500.webp",
+      "alt": "Thrust and fuel flow against shaft speed across the mission's points"
+    },
+    {
+      "file": "episodes/turbojet-case/frame-580.webp",
+      "alt": "Surge and choke margins against shaft speed: wide to surge, narrowing to choke"
+    }
+  ],
+  "facts": [
+    "turbojet-case-pr",
+    "turbojet-case-tit",
+    "turbojet-case-design-rpm",
+    "turbojet-case-design-flow",
+    "turbojet-case-c-eta",
+    "turbojet-case-t-eta",
+    "turbojet-case-to-speed",
+    "turbojet-case-to-pr",
+    "turbojet-case-to-tit",
+    "turbojet-case-to-surge",
+    "turbojet-case-to-eta",
+    "turbojet-case-climb-thrust",
+    "turbojet-case-cruise-speed",
+    "turbojet-case-cruise-thrust",
+    "turbojet-case-cruise-fuel",
+    "turbojet-case-cruise-surge",
+    "turbojet-case-descent-speed",
+    "turbojet-case-descent-thrust",
+    "turbojet-case-approach-speed",
+    "turbojet-case-approach-thrust",
+    "turbojet-case-idle-speed",
+    "turbojet-case-idle-tit",
+    "turbojet-case-idle-thrust",
+    "turbojet-case-idle-surge",
+    "turbojet-case-to-choke",
+    "turbojet-case-idle-choke",
+    "turbojet-case-idle-eta"
+  ]
+}

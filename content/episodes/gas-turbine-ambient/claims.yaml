@@ -1,0 +1,314 @@
+# The episode's numbers, from facts.json (TurboTides runs through ATX); written by import-episode.
+- id: gas-turbine-ambient-air
+  text: "Design point: 19 kg/s of air"
+  value: 19 kg/s of air
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#air (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-pr
+  text: "Design point, compressor: pressure ratio 15.8"
+  value: pressure ratio 15.8
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#pr (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-rpm
+  text: "Design point: shaft speed 15,000 rpm"
+  value: 15,000 rpm
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#rpm (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-t-comp
+  text: "Design point: temperature after the compressor 450 °C"
+  value: 450 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#t_comp (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-tit
+  text: "Design point: turbine inlet temperature 1,080 °C"
+  value: 1,080 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#tit (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-t-exh
+  text: "Design point: temperature after the turbine 450 °C"
+  value: 450 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#t_exh (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-net
+  text: "Design point: net power 5.1 MW"
+  value: 5.1 MW
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#net (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-turb
+  text: "Design point: turbine power 14 MW"
+  value: 14 MW
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#turb (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-comp-share
+  text: "Design point: 63 % to the compressor"
+  value: 63 % to the compressor
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#comp_share (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-eta-c
+  text: "Design point, compressor: efficiency 77 %"
+  value: efficiency 77 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#eta_c (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-eta-t
+  text: "Design point, turbine: efficiency 93 %"
+  value: efficiency 93 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#eta_t (TurboTides run
+      R20261216-205717, design version v36, trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-amb-cold
+  text: "The site's ambient range: ambient temperature 10 °C"
+  value: 10 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#amb_cold (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-amb-iso
+  text: "The site's ambient range: ambient temperature 15 °C"
+  value: 15 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#amb_iso (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-amb-30
+  text: "The site's ambient range: ambient temperature 30 °C"
+  value: 30 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#amb_30 (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-amb-hot
+  text: "The site's ambient range: ambient temperature 45 °C"
+  value: 45 °C
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#amb_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-nc-cold
+  text: "Ambient 10 °C, compressor: 101 % corrected speed"
+  value: 101 % corrected speed
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#nc_cold (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-nc-hot
+  text: "Ambient 45 °C, compressor: 95 % corrected speed"
+  value: 95 % corrected speed
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#nc_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-pr-hot
+  text: "Ambient 45 °C: pressure ratio 12.8"
+  value: pressure ratio 12.8
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#pr_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-p-cold
+  text: "Ambient 10 °C: net power 106 % of rating"
+  value: 106 % of rating
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#p_cold (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-p-30
+  text: "Ambient 30 °C: net power 80 % of rating"
+  value: 80 % of rating
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#p_30 (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-p-hot
+  text: "Ambient 45 °C: net power 59 % of rating"
+  value: 59 % of rating
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#p_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-eff-iso
+  text: "Standard day (ISO): efficiency 37 %"
+  value: efficiency 37 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#eff_iso (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-eff-hot
+  text: "Ambient 45 °C: efficiency 29 %"
+  value: efficiency 29 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#eff_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-heat-hot
+  text: "Ambient 45 °C: 74 % of rated fuel"
+  value: 74 % of rated fuel
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#heat_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-share-iso
+  text: "Standard day (ISO): 63 % to the compressor"
+  value: 63 % to the compressor
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#share_iso (design version v36,
+      trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-share-hot
+  text: "Ambient 45 °C: 71 % to the compressor"
+  value: 71 % to the compressor
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#share_hot (design version v36,
+      trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-surge-iso
+  text: "Standard day (ISO), compressor: surge margin 14 %"
+  value: surge margin 14 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#surge_iso (trust unverified)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-surge-hot
+  text: "Ambient 45 °C, compressor: surge margin 7 %"
+  value: surge margin 7 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#surge_hot (trust unverified)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-choke-cold
+  text: "Ambient 10 °C, compressor: choke margin 2.5 %"
+  value: choke margin 2.5 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#choke_cold (design version v36,
+      trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-choke-iso
+  text: "Standard day (ISO), compressor: choke margin 3 %"
+  value: choke margin 3 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#choke_iso (design version v36,
+      trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-choke-hot
+  text: "Ambient 45 °C, compressor: choke margin 14 %"
+  value: choke margin 14 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#choke_hot (design version v36,
+      trust settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-eta-iso
+  text: "Standard day (ISO), compressor: efficiency 77 %"
+  value: efficiency 77 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#eta_iso (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-eta-hot
+  text: "Ambient 45 °C, compressor: efficiency 72 %"
+  value: efficiency 72 %
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#eta_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-tpr-iso
+  text: "Standard day (ISO), turbine: expansion ratio 15.4"
+  value: expansion ratio 15.4
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#tpr_iso (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17
+- id: gas-turbine-ambient-tpr-hot
+  text: "Ambient 45 °C, turbine: expansion ratio 12.4"
+  value: expansion ratio 12.4
+  source:
+    kind: facts
+    ref: episodes/gas-turbine-ambient/facts.json#tpr_hot (design version v36, trust
+      settled)
+    state: built
+  date: 2026-12-17

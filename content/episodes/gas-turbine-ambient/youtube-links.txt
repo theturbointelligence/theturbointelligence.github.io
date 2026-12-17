@@ -1,0 +1,11 @@
+# Links for YouTube - gas-turbine-ambient
+
+Paste into the video's description, above the chapters:
+
+    The full case, its numbers and its transcript: https://theturbointelligence.github.io/insights/videos/gas-turbine-ambient?utm_source=youtube&utm_medium=video&utm_campaign=gas-turbine-ambient
+
+Pin as the first comment:
+
+    The case written out, with every number and where it came from: https://theturbointelligence.github.io/insights/videos/gas-turbine-ambient?utm_source=youtube&utm_medium=video&utm_campaign=gas-turbine-ambient
+
+The link names no product, so it keeps the channel's brand rule (WSD24).

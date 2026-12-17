@@ -1,0 +1,116 @@
+{
+  "slug": "gas-turbine-ambient",
+  "youtube_id": "xq_Vm6tAdb8",
+  "title": "Gas Turbine Hot-Day Performance: Power, Efficiency, Compressor Margins",
+  "description": "A single-shaft industrial gas turbine for power generation examined across its site's ambient range, at the generator's fixed shaft speed and full firing temperature, to determine how much power it loses on a hot day and how its compressor's surge and choke margins move.\n\nThe case covers the unit's rated condition, its arrangement and the physics of compression and expansion, the corrected speed and flow that place a compressor on its map in any weather, then the compressor's and turbine's solved maps, with the compressor's efficiency drawn as contours between its solved points, and the unit solved at eight ambient temperatures, from a cool day to a hot one. The rated condition, the maps and every operating point were solved with an engineering model of the unit and its two axial machines.\n\nThis case covers:\n- The rated condition: shaft speed, air flow, pressure ratio, firing temperature and net power\n- How the compressor, combustor and turbine are arranged on one shaft, and the flow path through the unit\n- Why a hotter day lowers the compressor's corrected speed at a fixed shaft speed\n- Surge and choke as the compressor's two limits, and the solved points between them\n- Net power, efficiency and the compressor's share of the turbine's work across the ambient range\n- The finding: power and efficiency fall steadily as the air warms, the choke margin opens and the surge margin narrows\n\nThe unit and the power station are simplified and illustrative. The blade rows follow the model's axial designs; the casings, the generator and the station are not to scale.\n\n#turbomachinery #engineeringsimulation #gasturbine\n\n0:00 Overview\n0:29 The design challenge\n1:49 The machine\n3:41 The governing physics\n5:46 Simulation results\n8:42 Engineering assessment\n10:11 Conclusion\n\nNumbers: a model of an illustrative single-shaft industrial gas turbine, its axial compressor and turbine on their maps (solved 2026-12-17); surge margins measured to each speed line's pressure-ratio minimum on the solved map.\n\nFollow The Turbo Intelligence for further engineering cases: https://www.youtube.com/@TheTurboIntelligence?sub_confirmation=1",
+  "published": "2026-12-17T03:01:06+00:00",
+  "duration_s": 693.5667,
+  "chapters": [
+    {
+      "t_s": 0,
+      "title": "Overview"
+    },
+    {
+      "t_s": 29,
+      "title": "The design challenge"
+    },
+    {
+      "t_s": 109,
+      "title": "The machine"
+    },
+    {
+      "t_s": 221,
+      "title": "The governing physics"
+    },
+    {
+      "t_s": 346,
+      "title": "Simulation results"
+    },
+    {
+      "t_s": 522,
+      "title": "Engineering assessment"
+    },
+    {
+      "t_s": 611,
+      "title": "Conclusion"
+    }
+  ],
+  "short_id": "P6XH5lXFsVk",
+  "short_poster": "episodes/gas-turbine-ambient/short.webp",
+  "layers": [
+    "simulation",
+    "design"
+  ],
+  "products": [
+    "atx",
+    "ffs"
+  ],
+  "solutions": [
+    "turbomachinery-design",
+    "thermal-and-flow-networks"
+  ],
+  "thumbnail": "episodes/gas-turbine-ambient/thumbnail.webp",
+  "stills": [
+    {
+      "file": "episodes/gas-turbine-ambient/frame-40.webp",
+      "alt": "The industrial gas turbine on its skid, driving the generator through a gearbox"
+    },
+    {
+      "file": "episodes/gas-turbine-ambient/frame-120.webp",
+      "alt": "The power station's filter house, cleaning the air before it reaches the compressor"
+    },
+    {
+      "file": "episodes/gas-turbine-ambient/frame-240.webp",
+      "alt": "The unit's cutaway: compression, heat addition and expansion on one shaft"
+    },
+    {
+      "file": "episodes/gas-turbine-ambient/frame-420.webp",
+      "alt": "The compressor's map with the unit solved at each ambient temperature"
+    },
+    {
+      "file": "episodes/gas-turbine-ambient/frame-480.webp",
+      "alt": "Net power against ambient temperature, falling as the air warms"
+    },
+    {
+      "file": "episodes/gas-turbine-ambient/frame-540.webp",
+      "alt": "Surge and choke margins against ambient temperature: choke the nearer limit on cool days"
+    }
+  ],
+  "facts": [
+    "gas-turbine-ambient-air",
+    "gas-turbine-ambient-pr",
+    "gas-turbine-ambient-rpm",
+    "gas-turbine-ambient-t-comp",
+    "gas-turbine-ambient-tit",
+    "gas-turbine-ambient-t-exh",
+    "gas-turbine-ambient-net",
+    "gas-turbine-ambient-turb",
+    "gas-turbine-ambient-comp-share",
+    "gas-turbine-ambient-eta-c",
+    "gas-turbine-ambient-eta-t",
+    "gas-turbine-ambient-amb-cold",
+    "gas-turbine-ambient-amb-iso",
+    "gas-turbine-ambient-amb-30",
+    "gas-turbine-ambient-amb-hot",
+    "gas-turbine-ambient-nc-cold",
+    "gas-turbine-ambient-nc-hot",
+    "gas-turbine-ambient-pr-hot",
+    "gas-turbine-ambient-p-cold",
+    "gas-turbine-ambient-p-30",
+    "gas-turbine-ambient-p-hot",
+    "gas-turbine-ambient-eff-iso",
+    "gas-turbine-ambient-eff-hot",
+    "gas-turbine-ambient-heat-hot",
+    "gas-turbine-ambient-share-iso",
+    "gas-turbine-ambient-share-hot",
+    "gas-turbine-ambient-surge-iso",
+    "gas-turbine-ambient-surge-hot",
+    "gas-turbine-ambient-choke-cold",
+    "gas-turbine-ambient-choke-iso",
+    "gas-turbine-ambient-choke-hot",
+    "gas-turbine-ambient-eta-iso",
+    "gas-turbine-ambient-eta-hot",
+    "gas-turbine-ambient-tpr-iso",
+    "gas-turbine-ambient-tpr-hot"
+  ]
+}

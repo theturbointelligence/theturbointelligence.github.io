@@ -1,0 +1,11 @@
+# Links for YouTube - turbojet-case
+
+Paste into the video's description, above the chapters:
+
+    The full case, its numbers and its transcript: https://theturbointelligence.github.io/insights/videos/turbojet-case?utm_source=youtube&utm_medium=video&utm_campaign=turbojet-case
+
+Pin as the first comment:
+
+    The case written out, with every number and where it came from: https://theturbointelligence.github.io/insights/videos/turbojet-case?utm_source=youtube&utm_medium=video&utm_campaign=turbojet-case
+
+The link names no product, so it keeps the channel's brand rule (WSD24).

@@ -1,0 +1,243 @@
+# The episode's numbers, from facts.json (TurboTides runs through ATX); written by import-episode.
+- id: turbojet-case-pr
+  text: "Design point, compressor: pressure ratio 3"
+  value: pressure ratio 3
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#pr (TurboTides run R20261215-144825,
+      design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-tit
+  text: "Design point: turbine inlet temperature 1,080 °C"
+  value: 1,080 °C
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#tit (TurboTides run R20261215-144825,
+      design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-design-rpm
+  text: "Design point: shaft speed 80,000 rpm"
+  value: 80,000 rpm
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#design_rpm (TurboTides run
+      R20261215-144825, design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-design-flow
+  text: "Design point: air flow 0.5 kg/s"
+  value: 0.5 kg/s
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#design_flow (TurboTides run
+      R20261215-144825, design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-c-eta
+  text: "Design point, compressor: efficiency 81 %"
+  value: efficiency 81 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#c_eta (TurboTides run R20261215-144825,
+      design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-t-eta
+  text: "Design point, turbine: efficiency 94 %"
+  value: efficiency 94 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#t_eta (TurboTides run R20261215-144825,
+      design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-to-speed
+  text: "Take-off: 91 % speed"
+  value: 91 % speed
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#to_speed (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-to-pr
+  text: "Take-off: pressure ratio 2.5"
+  value: pressure ratio 2.5
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#to_pr (design version v11, trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-to-tit
+  text: "Take-off: turbine inlet temperature 690 °C"
+  value: 690 °C
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#to_tit (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-to-surge
+  text: "Take-off: surge margin 47 %"
+  value: surge margin 47 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#to_surge (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-to-eta
+  text: "Take-off: efficiency 81 %"
+  value: efficiency 81 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#to_eta (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-climb-thrust
+  text: "Climb: 86 % thrust"
+  value: 86 % thrust
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#climb_thrust (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-cruise-speed
+  text: "Cruise: 90 % speed"
+  value: 90 % speed
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#cruise_speed (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-cruise-thrust
+  text: "Cruise: 76 % thrust"
+  value: 76 % thrust
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#cruise_thrust (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-cruise-fuel
+  text: "Cruise: 86 % fuel"
+  value: 86 % fuel
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#cruise_fuel (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-cruise-surge
+  text: "Cruise: surge margin 46 %"
+  value: surge margin 46 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#cruise_surge (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-descent-speed
+  text: "Descent: 86 % speed"
+  value: 86 % speed
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#descent_speed (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-descent-thrust
+  text: "Descent: 64 % thrust"
+  value: 64 % thrust
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#descent_thrust (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-approach-speed
+  text: "Approach: 83 % speed"
+  value: 83 % speed
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#approach_speed (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-approach-thrust
+  text: "Approach: 60 % thrust"
+  value: 60 % thrust
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#approach_thrust (design version v11,
+      trust settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-idle-speed
+  text: "Ground idle: 83 % speed"
+  value: 83 % speed
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#idle_speed (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-idle-tit
+  text: "Ground idle: turbine inlet temperature 610 °C"
+  value: 610 °C
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#idle_tit (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-idle-thrust
+  text: "Ground idle: 72 % thrust"
+  value: 72 % thrust
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#idle_thrust (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-idle-surge
+  text: "Ground idle: surge margin 39 %"
+  value: surge margin 39 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#idle_surge (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-to-choke
+  text: "Take-off, compressor: choke margin 1 %"
+  value: choke margin 1 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#to_choke (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-idle-choke
+  text: "Ground idle, compressor: choke margin 11 %"
+  value: choke margin 11 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#idle_choke (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15
+- id: turbojet-case-idle-eta
+  text: "Ground idle: efficiency 81 %"
+  value: efficiency 81 %
+  source:
+    kind: facts
+    ref: episodes/turbojet-case/facts.json#idle_eta (design version v11, trust
+      settled)
+    state: built
+  date: 2026-12-15

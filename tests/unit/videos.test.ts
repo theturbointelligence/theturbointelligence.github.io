@@ -101,6 +101,31 @@ describe("an episode's import (WSD23)", () => {
       "Full power, turbine: efficiency 91 %",
       "Full power: wastegate 60 % bypassed",
     ]);
+    // the gas turbine's paths: bare at the design point, or under an operating condition
+    const gt = factClaims("gt", "gt", [
+      { id: "t_comp", show: "450 °C", from: "state:compressor.temperature", source: {} },
+      { id: "net", show: "5.1 MW", from: "netShaftPower", source: {} },
+      { id: "comp_share", show: "63 % to the compressor", from: "compressorPower", source: {} },
+      { id: "amb_hot", show: "45 °C", from: "t45.tamb", source: {} },
+      { id: "nc_hot", show: "95 % corrected speed", from: "t45.c.nc", source: {} },
+      { id: "p_hot", show: "59 % of rating", from: "t45.netShaftPower", source: {} },
+      { id: "choke_iso", show: "choke margin 3 %", from: "iso.c.choke", source: {} },
+      { id: "tpr_iso", show: "expansion ratio 15.4", from: "iso.t.pr", source: {} },
+      { id: "eta_iso", show: "efficiency 77 %", from: "iso.eta", source: {} },
+      { id: "eff_iso", show: "efficiency 37 %", from: "iso.netShaftPower", source: {} },
+    ]);
+    expect(gt.map((c) => c.text)).toEqual([
+      "Design point: temperature after the compressor 450 °C",
+      "Design point: net power 5.1 MW",
+      "Design point: 63 % to the compressor",
+      "The site's ambient range: ambient temperature 45 °C",
+      "Ambient 45 °C, compressor: 95 % corrected speed",
+      "Ambient 45 °C: net power 59 % of rating",
+      "Standard day (ISO), compressor: choke margin 3 %",
+      "Standard day (ISO), turbine: expansion ratio 15.4",
+      "Standard day (ISO), compressor: efficiency 77 %",
+      "Standard day (ISO): efficiency 37 %",
+    ]);
   });
 
   it("picks one mid-beat still a group, at most six", () => {
@@ -166,5 +191,17 @@ describe("an episode's import (WSD23)", () => {
     const claims = loadClaims(path.join(root, "content", "claims.yaml"));
     expect(claims.get("jet-case-pr")?.source.state).toBe("built");
     expect(checkClaims(path.join(root, "content"))).toEqual([]); // the register itself is not prose with figures
+  });
+
+  it("names the public Short from --short, when it is one of the package's earlier uploads", async () => {
+    const { root, argv } = await pkg("public");
+    const { writeFileSync, mkdirSync } = await import("node:fs");
+    mkdirSync(path.join(root, "pkg/short-20261216"), { recursive: true });
+    writeFileSync(path.join(root, "pkg/short-20261216/uploaded.json"), JSON.stringify({ videoId: "Fhm_ZsYcndU", privacy: "public", channel: { id: CHANNEL } }));
+    writeFileSync(path.join(root, "pkg/short-20261216/poster.jpg"), await jpg());
+    const out = await importEpisode([...argv, "--short", path.join(root, "pkg/short-20261216")]);
+    const ep = JSON.parse(readFileSync(path.join(out, "episode.json"), "utf8"));
+    expect(ep.short_id).toBe("Fhm_ZsYcndU");
+    expect(ep.short_poster).toBe("episodes/jet-case/short.webp");
   });
 });

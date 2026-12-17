@@ -1,0 +1,649 @@
+WEBVTT
+
+00:00:07.800 --> 00:00:14.085
+A single-shaft industrial gas turbine drives a generator at one fixed speed,
+
+00:00:14.085 --> 00:00:18.550
+and its rated output is stated for one standard day.
+
+00:00:19.175 --> 00:00:24.885
+This case asks how much of that output the unit loses as its intake air warms,
+
+00:00:24.885 --> 00:00:28.075
+and how its compressor's margins move.
+
+00:00:29.350 --> 00:00:32.385
+The unit drives its generator through a gearbox,
+
+00:00:32.385 --> 00:00:34.810
+so its shaft turns at one speed,
+
+00:00:34.810 --> 00:00:37.235
+15,000 revolutions a minute,
+
+00:00:37.235 --> 00:00:39.785
+whatever the load or the weather.
+
+00:00:39.785 --> 00:00:43.485
+Its rating is stated at the standard ambient condition,
+
+00:00:43.485 --> 00:00:47.275
+15 degrees Celsius at sea-level pressure.
+
+00:00:47.825 --> 00:00:52.585
+At that condition the compressor draws about 19 kilograms of air a second
+
+00:00:52.585 --> 00:00:56.560
+and raises its pressure by a ratio of 15.8.
+
+00:00:56.560 --> 00:01:01.285
+The combustor heats the gas to about 1,080 degrees Celsius,
+
+00:01:01.285 --> 00:01:04.560
+and the turbine delivers about fourteen megawatts.
+
+00:01:04.560 --> 00:01:08.785
+The compressor absorbs about 63 percent of that work,
+
+00:01:08.785 --> 00:01:13.475
+and about 5.1 megawatts remains for the generator.
+
+00:01:14.100 --> 00:01:16.435
+The site's air is not standard.
+
+00:01:16.435 --> 00:01:22.060
+Over a year it ranges from 10 degrees Celsius to 45 degrees Celsius,
+
+00:01:22.060 --> 00:01:26.810
+and the unit is expected to run at full firing temperature throughout,
+
+00:01:26.810 --> 00:01:30.425
+with its compressor clear of both its limits.
+
+00:01:30.950 --> 00:01:33.210
+Warmer air is less dense.
+
+00:01:33.210 --> 00:01:34.885
+At a fixed shaft speed,
+
+00:01:34.885 --> 00:01:38.810
+the compressor responds to it as if it were turning more slowly,
+
+00:01:38.810 --> 00:01:42.785
+and that shift moves its operating point across its map.
+
+00:01:42.785 --> 00:01:44.260
+How far it moves,
+
+00:01:44.260 --> 00:01:46.985
+and what it costs in output and efficiency,
+
+00:01:46.985 --> 00:01:49.325
+is the subject of this case.
+
+00:01:50.175 --> 00:01:52.010
+The station is illustrative,
+
+00:01:52.010 --> 00:01:53.735
+drawn for this case.
+
+00:01:53.735 --> 00:01:56.610
+Air enters through the filter house on the roof,
+
+00:01:56.610 --> 00:02:00.485
+which removes dust and moisture before it can reach the blades.
+
+00:02:00.485 --> 00:02:04.060
+A duct carries it down to the inlet plenum,
+
+00:02:04.060 --> 00:02:06.900
+a chamber around the front of the machine.
+
+00:02:07.350 --> 00:02:11.510
+From the plenum the air turns through the bellmouth into the compressor.
+
+00:02:11.510 --> 00:02:15.635
+Inlet guide vanes set the angle at which the air arrives.
+
+00:02:15.635 --> 00:02:17.435
+Ten stages follow,
+
+00:02:17.435 --> 00:02:22.650
+each a rotor of moving blades and a stator of fixed vanes behind it.
+
+00:02:23.200 --> 00:02:25.640
+The blades shorten from front to back.
+
+00:02:25.640 --> 00:02:27.840
+Each stage raises the pressure,
+
+00:02:27.840 --> 00:02:31.040
+and the denser air needs less annulus area.
+
+00:02:31.040 --> 00:02:32.065
+At the exit,
+
+00:02:32.065 --> 00:02:37.065
+compression has heated the air to about 450 degrees Celsius.
+
+00:02:37.065 --> 00:02:39.940
+Outlet guide vanes remove its swirl,
+
+00:02:39.940 --> 00:02:43.330
+and a diffuser slows it before the combustor.
+
+00:02:43.880 --> 00:02:47.415
+The annular combustor sits inside the pressure casing.
+
+00:02:47.415 --> 00:02:51.115
+Fuel gas enters through injectors on its dome.
+
+00:02:51.115 --> 00:02:54.465
+Air enters through rows of holes along the liner,
+
+00:02:54.465 --> 00:02:57.415
+cooling its walls and mixing into the flame,
+
+00:02:57.415 --> 00:03:02.355
+so the gas leaves at about 1,080 degrees Celsius.
+
+00:03:02.905 --> 00:03:05.190
+The turbine has six stages.
+
+00:03:05.190 --> 00:03:10.765
+Before each rotor a ring of nozzle guide vanes turns and accelerates the gas,
+
+00:03:10.765 --> 00:03:15.215
+and the rotor blades extract its energy as work on the shaft.
+
+00:03:15.215 --> 00:03:17.590
+The blades lengthen from front to back,
+
+00:03:17.590 --> 00:03:21.580
+because the gas expands as its pressure falls.
+
+00:03:22.130 --> 00:03:26.965
+The exhaust leaves the turbine at about 450 degrees Celsius,
+
+00:03:26.965 --> 00:03:29.815
+through the exhaust diffuser to the stack.
+
+00:03:29.815 --> 00:03:32.815
+The compressor and the turbine share one shaft,
+
+00:03:32.815 --> 00:03:35.915
+so the turbine drives the compressor directly.
+
+00:03:35.915 --> 00:03:40.705
+The same shaft runs forward through the gearbox to the generator.
+
+00:03:41.330 --> 00:03:45.990
+The unit produces power because expansion returns more work than compression
+
+00:03:45.990 --> 00:03:46.975
+costs.
+
+00:03:46.975 --> 00:03:49.085
+Compressing air takes work.
+
+00:03:49.085 --> 00:03:53.055
+Heating it at nearly constant pressure increases its volume.
+
+00:03:53.055 --> 00:03:57.330
+Expanding the hot gas through the turbine then recovers more work
+
+00:03:57.330 --> 00:03:59.255
+than the compressor absorbed,
+
+00:03:59.255 --> 00:04:02.170
+and the difference is the net power.
+
+00:04:02.820 --> 00:04:05.655
+Ambient temperature acts on the first step.
+
+00:04:05.655 --> 00:04:09.680
+The work needed to compress each kilogram of air rises with its inlet
+
+00:04:09.680 --> 00:04:10.905
+temperature.
+
+00:04:10.905 --> 00:04:11.845
+The turbine,
+
+00:04:11.845 --> 00:04:14.750
+fed gas at the same firing temperature,
+
+00:04:14.750 --> 00:04:17.500
+returns a similar work per kilogram.
+
+00:04:17.500 --> 00:04:18.175
+On a hot day,
+
+00:04:18.175 --> 00:04:19.050
+therefore,
+
+00:04:19.050 --> 00:04:22.700
+the compressor takes a larger share of the turbine's work,
+
+00:04:22.700 --> 00:04:25.965
+and less remains for the generator.
+
+00:04:26.590 --> 00:04:30.950
+A compressor responds to its blade speed relative to the speed of sound
+
+00:04:30.950 --> 00:04:32.500
+in the air it draws,
+
+00:04:32.500 --> 00:04:35.440
+and that sound speed rises with temperature.
+
+00:04:35.440 --> 00:04:38.135
+Engineers therefore use corrected speed:
+
+00:04:38.135 --> 00:04:42.660
+the shaft speed scaled by the square root of the standard temperature over
+
+00:04:42.660 --> 00:04:44.135
+the actual inlet temperature.
+
+00:04:44.135 --> 00:04:46.885
+At a fixed shaft speed,
+
+00:04:46.885 --> 00:04:50.425
+a hotter day means a lower corrected speed.
+
+00:04:51.075 --> 00:04:53.560
+The air flow is corrected in the same way,
+
+00:04:53.560 --> 00:04:56.035
+for inlet temperature and pressure.
+
+00:04:56.035 --> 00:04:57.535
+With both corrections,
+
+00:04:57.535 --> 00:05:00.410
+one map describes the compressor in any weather,
+
+00:05:00.410 --> 00:05:04.310
+and each of its speed lines is one corrected speed.
+
+00:05:04.310 --> 00:05:07.510
+Warmer air moves the compressor onto a lower line,
+
+00:05:07.510 --> 00:05:12.275
+and a lower line passes less air at a lower pressure ratio.
+
+00:05:12.900 --> 00:05:14.195
+The compressor's map,
+
+00:05:14.195 --> 00:05:15.595
+solved by the model,
+
+00:05:15.595 --> 00:05:19.645
+shows the pressure ratio against the corrected air flow.
+
+00:05:19.645 --> 00:05:22.295
+Each line is one corrected speed,
+
+00:05:22.295 --> 00:05:26.135
+drawn here at four speeds around the design speed.
+
+00:05:26.785 --> 00:05:30.145
+The contours join points of equal efficiency,
+
+00:05:30.145 --> 00:05:34.520
+the share of the compressor's work that becomes useful pressure rise,
+
+00:05:34.520 --> 00:05:37.320
+interpolated between the solved points.
+
+00:05:37.320 --> 00:05:42.020
+On this compressor the efficiency is highest close to the choke edge,
+
+00:05:42.020 --> 00:05:45.785
+and falls towards the low-flow end of each line.
+
+00:05:46.435 --> 00:05:47.160
+On the left,
+
+00:05:47.160 --> 00:05:49.505
+each line ends at the surge line.
+
+00:05:49.505 --> 00:05:53.130
+Surge is the flow reversal at the compressor's stability limit:
+
+00:05:53.130 --> 00:05:54.455
+the blades stall,
+
+00:05:54.455 --> 00:05:57.905
+and the pressure built up behind them drives the flow backwards.
+
+00:05:57.905 --> 00:06:00.230
+The surge line is drawn where each line,
+
+00:06:00.230 --> 00:06:01.355
+past its peak,
+
+00:06:01.355 --> 00:06:03.780
+reaches its lowest pressure ratio.
+
+00:06:03.780 --> 00:06:06.555
+Beyond it the model's points climb again,
+
+00:06:06.555 --> 00:06:08.780
+in a region no compressor reaches,
+
+00:06:08.780 --> 00:06:12.120
+so the case takes that point as the limit.
+
+00:06:12.770 --> 00:06:13.480
+On the right,
+
+00:06:13.480 --> 00:06:15.630
+each line falls steeply.
+
+00:06:15.630 --> 00:06:16.830
+This is choke,
+
+00:06:16.830 --> 00:06:21.775
+the flow limit reached when the narrowest passage runs at the speed of sound.
+
+00:06:21.775 --> 00:06:22.705
+Beyond it,
+
+00:06:22.705 --> 00:06:26.030
+a lower back pressure yields almost no further flow,
+
+00:06:26.030 --> 00:06:28.570
+only a lower pressure ratio.
+
+00:06:29.195 --> 00:06:32.955
+The model then solved the whole unit at eight ambient temperatures,
+
+00:06:32.955 --> 00:06:36.455
+at the fixed shaft speed and full firing temperature,
+
+00:06:36.455 --> 00:06:39.530
+with the air flow free to balance the two machines.
+
+00:06:39.530 --> 00:06:42.205
+Each dot is one solved condition.
+
+00:06:42.205 --> 00:06:46.955
+As the air warms from 10 degrees Celsius to 45 degrees Celsius,
+
+00:06:46.955 --> 00:06:52.205
+the corrected speed falls from 101 percent to 95 percent of design,
+
+00:06:52.205 --> 00:06:54.390
+and the point moves down the map.
+
+00:06:54.390 --> 00:06:56.480
+The pressure ratio falls with it,
+
+00:06:56.480 --> 00:06:59.795
+from 15.8 to 12.8.
+
+00:07:00.645 --> 00:07:03.930
+Surge margin is the share by which the flow could fall,
+
+00:07:03.930 --> 00:07:05.830
+at constant corrected speed,
+
+00:07:05.830 --> 00:07:07.305
+before surge.
+
+00:07:07.305 --> 00:07:11.805
+Choke margin is the share by which it could still rise before choke.
+
+00:07:11.805 --> 00:07:14.705
+At the standard condition the surge margin,
+
+00:07:14.705 --> 00:07:16.105
+measured to that line,
+
+00:07:16.105 --> 00:07:17.730
+is 14 percent,
+
+00:07:17.730 --> 00:07:21.395
+and the choke margin only about 3 percent.
+
+00:07:22.245 --> 00:07:24.830
+The turbine's map reads differently.
+
+00:07:24.830 --> 00:07:28.380
+Its inlet temperature is held at the firing temperature,
+
+00:07:28.380 --> 00:07:32.130
+so its own corrected speed does not change with the weather,
+
+00:07:32.130 --> 00:07:34.730
+and its points stay on one line.
+
+00:07:34.730 --> 00:07:36.205
+As the air warms,
+
+00:07:36.205 --> 00:07:41.770
+its expansion ratio falls from 15.4 to 12.4.
+
+00:07:42.420 --> 00:07:45.530
+The result the operator sees is power.
+
+00:07:45.530 --> 00:07:48.680
+Net power falls steadily as the air warms:
+
+00:07:48.680 --> 00:07:53.555
+from 106 percent of the rated value at 10 degrees Celsius,
+
+00:07:53.555 --> 00:07:55.580
+through 80 percent at 30 degrees,
+
+00:07:55.580 --> 00:08:00.395
+to 59 percent at 45 degrees Celsius.
+
+00:08:01.245 --> 00:08:02.140
+Efficiency,
+
+00:08:02.140 --> 00:08:04.865
+the net power over the heat released by the fuel,
+
+00:08:04.865 --> 00:08:06.140
+falls with it:
+
+00:08:06.140 --> 00:08:13.040
+from about 37 percent at the standard condition to about 29 percent at 45 degrees
+
+00:08:13.040 --> 00:08:14.290
+Celsius.
+
+00:08:14.290 --> 00:08:17.390
+The fuel flow falls less than the power does,
+
+00:08:17.390 --> 00:08:21.030
+to 74 percent of its rated value.
+
+00:08:21.840 --> 00:08:24.775
+The cause is the one the physics predicted.
+
+00:08:24.775 --> 00:08:29.600
+At the standard condition the compressor absorbs 63 percent of the turbine's
+
+00:08:29.600 --> 00:08:30.375
+work;
+
+00:08:30.375 --> 00:08:32.600
+at 45 degrees Celsius,
+
+00:08:32.600 --> 00:08:34.350
+71 percent.
+
+00:08:34.350 --> 00:08:35.850
+Less air passes,
+
+00:08:35.850 --> 00:08:38.425
+each kilogram costs more to compress,
+
+00:08:38.425 --> 00:08:41.515
+and the generator receives the difference.
+
+00:08:42.365 --> 00:08:44.335
+Three observations follow.
+
+00:08:44.335 --> 00:08:44.855
+First,
+
+00:08:44.855 --> 00:08:47.780
+the margins move in opposite directions.
+
+00:08:47.780 --> 00:08:49.130
+As the air warms,
+
+00:08:49.130 --> 00:08:50.830
+the choke margin opens,
+
+00:08:50.830 --> 00:08:53.855
+from 2.5 percent to 14 percent,
+
+00:08:53.855 --> 00:08:55.855
+while the surge margin narrows,
+
+00:08:55.855 --> 00:08:58.555
+from 14 percent to 7 percent.
+
+00:08:58.555 --> 00:09:01.705
+Choke is the nearer limit on cool days;
+
+00:09:01.705 --> 00:09:02.995
+on the hottest day,
+
+00:09:02.995 --> 00:09:04.610
+surge is.
+
+00:09:05.435 --> 00:09:05.870
+Second,
+
+00:09:05.870 --> 00:09:07.695
+efficiency on the map.
+
+00:09:07.695 --> 00:09:11.245
+The solved points lie on the flat part of each speed line,
+
+00:09:11.245 --> 00:09:17.670
+at about 77 percent at the standard condition and about 72 percent at 45 degrees
+
+00:09:17.670 --> 00:09:18.670
+Celsius,
+
+00:09:18.670 --> 00:09:22.870
+below the contours of best efficiency near the choke edge.
+
+00:09:22.870 --> 00:09:27.995
+A turbine sized to pass more flow would move the line towards that region,
+
+00:09:27.995 --> 00:09:32.035
+at the cost of choke margin on cool days.
+
+00:09:32.885 --> 00:09:33.495
+Third,
+
+00:09:33.495 --> 00:09:34.665
+the range.
+
+00:09:34.665 --> 00:09:36.665
+Below 10 degrees Celsius,
+
+00:09:36.665 --> 00:09:41.140
+the turbine's expansion ratio would pass the end of its solved map,
+
+00:09:41.140 --> 00:09:42.915
+so the case begins there;
+
+00:09:42.915 --> 00:09:47.480
+the unit's behaviour on colder days is not examined here.
+
+00:09:48.105 --> 00:09:49.950
+The model is simplified.
+
+00:09:49.950 --> 00:09:52.450
+It treats the combustor as a heater on air,
+
+00:09:52.450 --> 00:09:54.000
+without the fuel's mass,
+
+00:09:54.000 --> 00:09:58.850
+and it omits turbine cooling flows and the inlet and exhaust losses.
+
+00:09:58.850 --> 00:10:02.375
+The two axial designs behind its maps are early ones,
+
+00:10:02.375 --> 00:10:04.500
+not yet checked against tests,
+
+00:10:04.500 --> 00:10:08.900
+and the surge line is read from the compressor's solved lines rather
+
+00:10:08.900 --> 00:10:11.265
+than flagged by the model.
+
+00:10:12.115 --> 00:10:12.910
+In summary,
+
+00:10:12.910 --> 00:10:16.285
+at a fixed shaft speed and full firing temperature,
+
+00:10:16.285 --> 00:10:21.935
+this unit's net power falls to 59 percent of its rating at 45 degrees Celsius,
+
+00:10:21.935 --> 00:10:27.185
+and its efficiency from about 37 percent to about 29 percent.
+
+00:10:27.185 --> 00:10:31.060
+Its compressor stays between surge and choke throughout:
+
+00:10:31.060 --> 00:10:33.210
+close to choke on cool days,
+
+00:10:33.210 --> 00:10:36.050
+and closer to surge on the hottest.
+
+00:10:37.100 --> 00:10:42.235
+The compressor's two limits along an engine's operating line are examined,
+
+00:10:42.235 --> 00:10:43.985
+for a small turbojet,
+
+00:10:43.985 --> 00:10:47.900
+in a companion case on The Turbo Intelligence.
+
+00:10:48.750 --> 00:10:50.210
+The case was designed,
+
+00:10:50.210 --> 00:10:52.740
+solved and produced in ATX.
+
+00:10:52.740 --> 00:10:53.590
+In ATX,
+
+00:10:53.590 --> 00:10:56.740
+the unit's network was built from a gas turbine template,
+
+00:10:56.740 --> 00:10:58.875
+and its rated condition solved.
+
+00:10:58.875 --> 00:11:02.500
+The compressor and the turbine were each designed by the axial module
+
+00:11:02.500 --> 00:11:03.575
+for that duty,
+
+00:11:03.575 --> 00:11:07.300
+and their performance maps solved across their speed ranges.
+
+00:11:07.300 --> 00:11:11.550
+The unit was then solved at each ambient temperature examined,
+
+00:11:11.550 --> 00:11:14.325
+and this video was produced from those results,
+
+00:11:14.325 --> 00:11:17.340
+with every number traced to its solution.
