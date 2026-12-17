@@ -1,0 +1,658 @@
+WEBVTT
+
+00:00:07.800 --> 00:00:10.735
+A single-shaft turbojet compresses air,
+
+00:00:10.735 --> 00:00:12.285
+burns fuel in it,
+
+00:00:12.285 --> 00:00:17.700
+and expands the hot gas through a turbine and a nozzle to produce thrust.
+
+00:00:18.575 --> 00:00:22.885
+This case follows one small turbojet across a flight mission,
+
+00:00:22.885 --> 00:00:26.310
+and asks where its compressor operates on its map,
+
+00:00:26.310 --> 00:00:29.325
+and whether surge or choke bounds it.
+
+00:00:30.575 --> 00:00:33.210
+An engine is sized at one condition,
+
+00:00:33.210 --> 00:00:34.720
+its design point.
+
+00:00:34.720 --> 00:00:37.695
+For this case it is sea-level air at rest,
+
+00:00:37.695 --> 00:00:40.710
+with the shaft at full design speed.
+
+00:00:41.260 --> 00:00:47.145
+At the design point the compressor takes in 0.5 kilograms of air per second
+
+00:00:47.145 --> 00:00:50.720
+and raises its pressure by a ratio of three.
+
+00:00:50.720 --> 00:00:54.935
+The shaft turns at 80,000 revolutions per minute.
+
+00:00:55.485 --> 00:01:01.095
+The combustor heats the gas to about 1,080 degrees Celsius before it reaches
+
+00:01:01.095 --> 00:01:02.495
+the turbine.
+
+00:01:02.495 --> 00:01:07.895
+At these conditions the compressor's design efficiency is 81 percent,
+
+00:01:07.895 --> 00:01:11.385
+and the turbine's is 94 percent.
+
+00:01:11.935 --> 00:01:14.130
+Three limits bound the design.
+
+00:01:14.130 --> 00:01:18.380
+The turbine blades tolerate only a limited gas temperature.
+
+00:01:18.380 --> 00:01:20.655
+The compressor must remain stable,
+
+00:01:20.655 --> 00:01:24.570
+and every passage can pass only a limited flow.
+
+00:01:25.095 --> 00:01:28.530
+The design point fixes the size of each machine.
+
+00:01:28.530 --> 00:01:33.355
+Every other condition the engine meets is then a consequence of that choice.
+
+00:01:33.355 --> 00:01:37.655
+The engine must respect all three limits away from the design point,
+
+00:01:37.655 --> 00:01:40.055
+at every condition of its mission.
+
+00:01:40.055 --> 00:01:44.395
+That off-design behaviour is the subject of this case.
+
+00:01:45.245 --> 00:01:45.930
+The cutaway,
+
+00:01:45.930 --> 00:01:47.130
+like the aircraft,
+
+00:01:47.130 --> 00:01:48.680
+is illustrative:
+
+00:01:48.680 --> 00:01:52.005
+the general arrangement of a single-shaft turbojet,
+
+00:01:52.005 --> 00:01:54.080
+not sized to the case.
+
+00:01:54.080 --> 00:01:59.655
+The machines solved in this case are single radial stages that perform the same
+
+00:01:59.655 --> 00:02:01.120
+functions.
+
+00:02:01.770 --> 00:02:04.880
+Air enters through the intake and meets the first rotor,
+
+00:02:04.880 --> 00:02:08.180
+a ring of blades fixed to the shaft.
+
+00:02:08.180 --> 00:02:10.280
+The rotor does work on the air,
+
+00:02:10.280 --> 00:02:13.270
+raising its velocity and pressure.
+
+00:02:13.820 --> 00:02:16.005
+Behind the rotor sits a stator,
+
+00:02:16.005 --> 00:02:18.180
+a ring of fixed vanes.
+
+00:02:18.180 --> 00:02:22.255
+It turns the swirling flow back towards the axis and converts part
+
+00:02:22.255 --> 00:02:24.630
+of its velocity into pressure.
+
+00:02:24.630 --> 00:02:28.095
+A rotor and its stator form one stage.
+
+00:02:28.660 --> 00:02:32.805
+Stages are stacked in a passage that narrows towards the rear,
+
+00:02:32.805 --> 00:02:38.130
+so the flow keeps its axial velocity as the air's density rises.
+
+00:02:38.130 --> 00:02:42.630
+The overall pressure ratio is the product of the stage ratios.
+
+00:02:42.630 --> 00:02:43.480
+Together,
+
+00:02:43.480 --> 00:02:46.295
+the stages form the compressor.
+
+00:02:46.945 --> 00:02:49.705
+The compressed air enters the combustor.
+
+00:02:49.705 --> 00:02:51.905
+Injectors spray fuel into it,
+
+00:02:51.905 --> 00:02:56.435
+and the mixture burns at nearly constant pressure inside a liner.
+
+00:02:56.435 --> 00:03:00.495
+Cooler air flowing around the liner protects its walls.
+
+00:03:01.045 --> 00:03:04.705
+The hot gas then passes the nozzle guide vanes,
+
+00:03:04.705 --> 00:03:09.005
+which accelerate the flow and turn it onto the turbine rotor.
+
+00:03:09.005 --> 00:03:13.070
+The turbine extracts work as the gas expands.
+
+00:03:13.620 --> 00:03:17.005
+The turbine and the compressor share one shaft.
+
+00:03:17.005 --> 00:03:18.680
+In steady operation,
+
+00:03:18.680 --> 00:03:24.395
+the power the turbine extracts balances the power the compressor absorbs.
+
+00:03:24.945 --> 00:03:30.480
+The remaining energy leaves through a convergent nozzle as a high-velocity jet.
+
+00:03:30.480 --> 00:03:32.030
+The jet's momentum,
+
+00:03:32.030 --> 00:03:34.130
+less that of the incoming air,
+
+00:03:34.130 --> 00:03:36.695
+gives the engine's net thrust.
+
+00:03:37.245 --> 00:03:39.730
+The flow path is therefore continuous:
+
+00:03:39.730 --> 00:03:40.640
+compression,
+
+00:03:40.640 --> 00:03:41.640
+heat addition,
+
+00:03:41.640 --> 00:03:44.840
+and expansion through the turbine and the nozzle.
+
+00:03:44.840 --> 00:03:46.765
+The streaks trace that path;
+
+00:03:46.765 --> 00:03:48.165
+they are illustrative,
+
+00:03:48.165 --> 00:03:49.855
+not computed.
+
+00:03:50.705 --> 00:03:55.140
+The work a rotor does on each kilogram of air is set by the change
+
+00:03:55.140 --> 00:03:57.415
+in swirl across its blades,
+
+00:03:57.415 --> 00:03:59.765
+multiplied by the blade speed:
+
+00:03:59.765 --> 00:04:02.165
+the Euler turbomachinery relation,
+
+00:04:02.165 --> 00:04:03.680
+in words.
+
+00:04:04.330 --> 00:04:05.765
+Two consequences follow.
+
+00:04:05.765 --> 00:04:09.590
+A faster rotor does more work on the same flow,
+
+00:04:09.590 --> 00:04:13.390
+and so does a blade that turns the flow more strongly.
+
+00:04:13.390 --> 00:04:17.930
+The pressure ratio therefore rises steeply with shaft speed.
+
+00:04:18.480 --> 00:04:21.690
+The rotor's work appears first as velocity.
+
+00:04:21.690 --> 00:04:24.015
+The stator acts as a diffuser,
+
+00:04:24.015 --> 00:04:27.115
+slowing the flow to raise its static pressure.
+
+00:04:27.115 --> 00:04:30.140
+Slowed too quickly against a rising pressure,
+
+00:04:30.140 --> 00:04:33.030
+the flow separates from the vanes.
+
+00:04:33.680 --> 00:04:38.165
+Compression raises the air's temperature as well as its pressure.
+
+00:04:38.165 --> 00:04:40.715
+The lower the compressor's efficiency,
+
+00:04:40.715 --> 00:04:44.630
+the more of its work becomes heat rather than pressure.
+
+00:04:45.180 --> 00:04:47.565
+The turbine reverses the process.
+
+00:04:47.565 --> 00:04:50.390
+Its guide vanes accelerate the hot gas,
+
+00:04:50.390 --> 00:04:52.590
+and its rotor removes the swirl,
+
+00:04:52.590 --> 00:04:55.915
+extracting work as the gas expands.
+
+00:04:55.915 --> 00:05:00.215
+Smith's chart of axial turbine stages does not apply here:
+
+00:05:00.215 --> 00:05:04.305
+the case's turbine is a single radial stage.
+
+00:05:04.955 --> 00:05:08.365
+These relations are summarised in the compressor's map,
+
+00:05:08.365 --> 00:05:10.690
+solved from its meanline design,
+
+00:05:10.690 --> 00:05:15.165
+a model that represents each blade row by its mean streamline.
+
+00:05:15.165 --> 00:05:18.190
+The horizontal axis is the air flow,
+
+00:05:18.190 --> 00:05:20.415
+as a percentage of design flow;
+
+00:05:20.415 --> 00:05:23.930
+the vertical axis is the pressure ratio.
+
+00:05:24.555 --> 00:05:27.540
+Each line holds the shaft speed constant.
+
+00:05:27.540 --> 00:05:28.565
+Along a line,
+
+00:05:28.565 --> 00:05:33.015
+a higher back pressure gives less flow and a higher pressure ratio.
+
+00:05:33.015 --> 00:05:36.140
+The faster lines sit higher and further right,
+
+00:05:36.140 --> 00:05:38.955
+as the Euler relation requires.
+
+00:05:39.605 --> 00:05:42.940
+The contours join points of equal efficiency,
+
+00:05:42.940 --> 00:05:47.315
+the share of the compressor's work that becomes useful pressure rise,
+
+00:05:47.315 --> 00:05:50.540
+interpolated between the model's solved points.
+
+00:05:50.540 --> 00:05:51.740
+On each line,
+
+00:05:51.740 --> 00:05:56.715
+efficiency is highest over the lower-flow part and falls steeply towards
+
+00:05:56.715 --> 00:05:58.580
+the high-flow end.
+
+00:05:59.230 --> 00:05:59.995
+On the left,
+
+00:05:59.995 --> 00:06:02.620
+each line ends at the surge line.
+
+00:06:02.620 --> 00:06:06.745
+Surge is the flow reversal at the compressor's stability limit:
+
+00:06:06.745 --> 00:06:08.170
+the blades stall,
+
+00:06:08.170 --> 00:06:12.370
+and the pressure built up behind them drives the flow backwards.
+
+00:06:12.370 --> 00:06:16.310
+The model flags where each line reaches that limit.
+
+00:06:16.960 --> 00:06:17.680
+On the right,
+
+00:06:17.680 --> 00:06:19.805
+each line falls steeply.
+
+00:06:19.805 --> 00:06:21.005
+This is choke,
+
+00:06:21.005 --> 00:06:25.950
+the flow limit reached when the narrowest passage runs at the speed of sound.
+
+00:06:25.950 --> 00:06:26.880
+Beyond it,
+
+00:06:26.880 --> 00:06:30.230
+a lower back pressure yields almost no further flow,
+
+00:06:30.230 --> 00:06:33.870
+only a lower pressure ratio and efficiency.
+
+00:06:34.495 --> 00:06:36.605
+The ring marks the design point,
+
+00:06:36.605 --> 00:06:41.045
+at a pressure ratio of three and the full design flow.
+
+00:06:41.670 --> 00:06:44.930
+The engine does not choose its operating point freely.
+
+00:06:44.930 --> 00:06:49.055
+The compressor and the turbine share a shaft and pass the same flow,
+
+00:06:49.055 --> 00:06:51.925
+and the nozzle sets the pressure behind the turbine.
+
+00:06:51.925 --> 00:06:55.450
+Together these conditions define one operating line.
+
+00:06:55.450 --> 00:06:58.275
+Each dot is a point the model solved on it,
+
+00:06:58.275 --> 00:07:00.750
+from ground idle to take-off.
+
+00:07:00.750 --> 00:07:03.500
+The line climbs the map with shaft speed,
+
+00:07:03.500 --> 00:07:07.275
+and runs on the high-flow side of each line's best efficiency,
+
+00:07:07.275 --> 00:07:08.990
+towards choke.
+
+00:07:09.865 --> 00:07:13.225
+Surge margin is the share by which the flow can fall,
+
+00:07:13.225 --> 00:07:14.650
+at constant speed,
+
+00:07:14.650 --> 00:07:16.200
+before surge.
+
+00:07:16.200 --> 00:07:20.775
+Choke margin is the share by which it can still rise before choke.
+
+00:07:20.775 --> 00:07:25.325
+At take-off the solved surge margin is 47 percent,
+
+00:07:25.325 --> 00:07:29.140
+while the choke margin is only about 1 percent.
+
+00:07:29.990 --> 00:07:33.000
+The turbine's map shows different behaviour.
+
+00:07:33.000 --> 00:07:35.600
+Its speed lines lie close together:
+
+00:07:35.600 --> 00:07:39.775
+the flow it passes depends mainly on the expansion ratio,
+
+00:07:39.775 --> 00:07:42.000
+and rises towards a limit.
+
+00:07:42.000 --> 00:07:47.215
+The turbine and nozzle therefore set how much flow the engine can swallow.
+
+00:07:48.040 --> 00:07:49.925
+Plotted against shaft speed,
+
+00:07:49.925 --> 00:07:53.950
+thrust and fuel flow rise together towards take-off.
+
+00:07:53.950 --> 00:07:58.275
+At cruise the shaft turns at 90 percent of design speed,
+
+00:07:58.275 --> 00:08:03.200
+and the engine gives 76 percent of take-off thrust for 86 percent
+
+00:08:03.200 --> 00:08:05.965
+of the take-off fuel flow.
+
+00:08:06.590 --> 00:08:09.750
+The descent point turns the shaft faster than ground idle,
+
+00:08:09.750 --> 00:08:11.425
+yet gives less thrust.
+
+00:08:11.425 --> 00:08:12.905
+It lies at altitude,
+
+00:08:12.905 --> 00:08:14.080
+in forward flight,
+
+00:08:14.080 --> 00:08:16.330
+where the air is thinner and ram drag,
+
+00:08:16.330 --> 00:08:18.430
+the momentum of the incoming air,
+
+00:08:18.430 --> 00:08:20.430
+is charged against the jet.
+
+00:08:20.430 --> 00:08:21.480
+At descent,
+
+00:08:21.480 --> 00:08:24.355
+with the shaft at 86 percent of design speed,
+
+00:08:24.355 --> 00:08:27.810
+the engine gives 64 percent of take-off thrust;
+
+00:08:27.810 --> 00:08:29.005
+ground idle,
+
+00:08:29.005 --> 00:08:30.955
+at a lower shaft speed,
+
+00:08:30.955 --> 00:08:34.020
+gives 72 percent of take-off thrust.
+
+00:08:34.695 --> 00:08:36.780
+Against turbine inlet temperature,
+
+00:08:36.780 --> 00:08:38.905
+thrust rises with temperature,
+
+00:08:38.905 --> 00:08:42.355
+except where altitude and flight speed take their share,
+
+00:08:42.355 --> 00:08:44.085
+as at the descent point.
+
+00:08:44.085 --> 00:08:44.855
+Climb,
+
+00:08:44.855 --> 00:08:47.930
+in forward flight at a slightly lower temperature,
+
+00:08:47.930 --> 00:08:51.155
+gives 86 percent of take-off thrust.
+
+00:08:51.155 --> 00:08:56.995
+Take-off runs the turbine at about 690 degrees Celsius.
+
+00:08:57.845 --> 00:08:59.965
+Three observations follow.
+
+00:08:59.965 --> 00:09:00.680
+First,
+
+00:09:00.680 --> 00:09:01.855
+efficiency:
+
+00:09:01.855 --> 00:09:06.780
+the solved points lie to the right of each speed line's best efficiency.
+
+00:09:06.780 --> 00:09:12.705
+The compressor runs at 81 percent at take-off and 81 percent at ground idle,
+
+00:09:12.705 --> 00:09:14.920
+near its design value.
+
+00:09:15.520 --> 00:09:15.905
+Second,
+
+00:09:15.905 --> 00:09:17.180
+the margins.
+
+00:09:17.180 --> 00:09:20.665
+The surge margin narrows as the throttle comes back,
+
+00:09:20.665 --> 00:09:25.515
+from 47 percent at take-off to 39 percent at ground idle,
+
+00:09:25.515 --> 00:09:27.615
+and stays wide throughout.
+
+00:09:27.615 --> 00:09:29.990
+The choke margin does the opposite:
+
+00:09:29.990 --> 00:09:32.340
+from 11 percent at ground idle,
+
+00:09:32.340 --> 00:09:36.180
+it closes to about 1 percent at take-off.
+
+00:09:37.030 --> 00:09:37.440
+Third,
+
+00:09:37.440 --> 00:09:38.465
+the limit.
+
+00:09:38.465 --> 00:09:41.065
+At turbine temperatures above take-off,
+
+00:09:41.065 --> 00:09:44.490
+the model places the compressor beyond its solved map,
+
+00:09:44.490 --> 00:09:45.765
+towards choke,
+
+00:09:45.765 --> 00:09:48.165
+so the case does not extend there.
+
+00:09:48.165 --> 00:09:49.290
+In this match,
+
+00:09:49.290 --> 00:09:52.580
+choke rather than surge bounds the compressor.
+
+00:09:53.455 --> 00:09:55.270
+The model is simplified.
+
+00:09:55.270 --> 00:09:57.695
+It treats the combustor as a heater on air,
+
+00:09:57.695 --> 00:09:59.195
+without the fuel's mass,
+
+00:09:59.195 --> 00:10:01.020
+and it omits turbine cooling,
+
+00:10:01.020 --> 00:10:03.170
+bleeds and intake losses.
+
+00:10:03.170 --> 00:10:06.745
+The model settles the line only near the top of the speed range,
+
+00:10:06.745 --> 00:10:11.945
+between 83 percent of design speed and 91 percent of design speed,
+
+00:10:11.945 --> 00:10:17.335
+so the ground-idle point lies well above a production engine's idle.
+
+00:10:18.185 --> 00:10:18.970
+In summary,
+
+00:10:18.970 --> 00:10:23.720
+the solved operating line keeps this turbojet's compressor between surge
+
+00:10:23.720 --> 00:10:27.070
+and choke at every mission point examined.
+
+00:10:27.070 --> 00:10:29.495
+Its surge margin stays wide,
+
+00:10:29.495 --> 00:10:32.745
+but its choke margin closes as power rises,
+
+00:10:32.745 --> 00:10:35.210
+so choke governs the match.
+
+00:10:36.260 --> 00:10:40.520
+The same question arises for a turbocharger matched to an engine,
+
+00:10:40.520 --> 00:10:46.620
+whose compressor must clear both surge and choke along its full-throttle line.
+
+00:10:46.620 --> 00:10:51.535
+It is the subject of a companion case on The Turbo Intelligence.
+
+00:10:52.385 --> 00:10:53.820
+The case was designed,
+
+00:10:53.820 --> 00:10:56.275
+solved and produced in ATX.
+
+00:10:56.275 --> 00:10:57.035
+In ATX,
+
+00:10:57.035 --> 00:11:00.085
+the engine's network was built from a turbojet template,
+
+00:11:00.085 --> 00:11:01.995
+and its design point solved.
+
+00:11:01.995 --> 00:11:05.145
+The compressor and the turbine were each designed at meanline level
+
+00:11:05.145 --> 00:11:06.245
+for that duty,
+
+00:11:06.245 --> 00:11:09.870
+and their performance maps solved across their speed ranges.
+
+00:11:09.870 --> 00:11:14.295
+The operating line was then solved at the mission points examined,
+
+00:11:14.295 --> 00:11:17.070
+and this video was produced from those results,
+
+00:11:17.070 --> 00:11:20.110
+with every number traced to its solution.

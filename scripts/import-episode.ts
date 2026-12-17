@@ -35,7 +35,7 @@ const json = <T>(f: string): T => JSON.parse(readFileSync(f, "utf8").replace(/^\
 
 export async function importEpisode(argv: string[]): Promise<string> {
   const { pkg, o } = args(argv);
-  if (!pkg) throw new Error("usage: import-episode <package folder> [--facts f] [--slug s] [--layers a,b] ...");
+  if (!pkg) throw new Error("usage: import-episode <package folder> [--facts f] [--slug s] [--short <folder>] [--frames <folder>] [--layers a,b] ...");
   const video = existsSync(path.join(pkg, "video", "uploaded.json")) ? path.join(pkg, "video") : pkg;
   const need = (f: string) => {
     const p = path.join(video, f);
@@ -63,7 +63,9 @@ export async function importEpisode(argv: string[]): Promise<string> {
   const facts: Fact[] = Array.isArray(raw) ? raw : Object.entries(raw).map(([id, f]) => ({ id, ...f }));
 
   const layers = list(o.layers || "simulation,design").map((l) => layerId.parse(l)) as LayerId[];
-  const shortDir = path.join(path.resolve(video), "..", "short");
+  // the Short beside the video, or --short <folder>: a package re-uploaded keeps its earlier uploads in dated folders
+  // (video-<date>, short-<date>), and the public one may be one of those
+  const shortDir = o.short ? path.resolve(o.short) : path.join(path.resolve(video), "..", "short");
   const short = existsSync(path.join(shortDir, "uploaded.json")) ? json<Uploaded>(path.join(shortDir, "uploaded.json")) : null;
   const shortId = short && !refusal(short, site.channel.id, publicNow) ? short.videoId : undefined;
 
@@ -90,7 +92,8 @@ export async function importEpisode(argv: string[]): Promise<string> {
     await sharp(path.join(stillsDir, f)).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(pub, `${name}.webp`));
     stills.push({ file: `episodes/${slug}/${name}.webp`, alt: `${yt.title}: ${name.replace(/^[a-z]+-/, "").replace(/-/g, " ")}` });
   }
-  const framesDir = path.join(video, "frames");
+  // frames named f-<second>.jpg: the render's, or --frames <folder> where the package has too few to choose from
+  const framesDir = o.frames ? path.resolve(o.frames) : path.join(video, "frames");
   if (!stills.length && existsSync(framesDir)) {
     for (const f of pickFrames(readdirSync(framesDir), chaptersFrom(yt.description))) {
       const name = `frame-${f.t}`;

@@ -67,8 +67,24 @@ const QUANTITY: Record<string, string> = {
 // Otherwise the fact's TurboTides path names it: a machine's property, or a line's from the machine before it
 // ("line:compressor-intercooler.temperature" is the temperature after the compressor).
 const PROPERTY: Record<string, string> = { pressure: "pressure", temperature: "temperature", power: "power", rpm: "shaft speed" };
+// A cycle's own figures, bare (at the design point) or under an operating condition ("t45.netShaftPower" is the net
+// power at 45 °C ambient, "iso.c.choke" the compressor's choke margin on the standard day): the gas turbine's paths.
+const PERFORMANCE: Record<string, string> = { netShaftPower: "net power", turbinePower: "turbine power", tamb: "ambient temperature", nc: "corrected speed" };
+const condition = (c: string) => (c === "iso" ? "Standard day (ISO)" : `Ambient ${c.slice(1)} °C`);
 function fromPath(from?: string): { quantity?: string; point?: string } {
   if (!from) return {};
+  const bare = from.match(/^(\w+)$/);
+  if (bare && PERFORMANCE[bare[1]]) return { point: "Design point", quantity: PERFORMANCE[bare[1]] };
+  if (bare) return { point: "Design point" };
+  const at = from.match(/^(iso|t\d+)\.(?:([ct])\.)?(\w+)$/);
+  if (at) {
+    if (at[3] === "tamb") return { point: "The site's ambient range", quantity: PERFORMANCE.tamb };
+    // a bare "eta" under a condition is the compressor's (it matches the design compressor's); the unit's own
+    // efficiency comes from its net power and stays unqualified
+    return { point: condition(at[1]) + (at[3] === "eta" ? ", compressor" : machineOf(from)), quantity: PERFORMANCE[at[3]] };
+  }
+  const state = from.match(/^state:([\w-]+)\.(\w+)$/);
+  if (state && PROPERTY[state[2]]) return { point: "Design point", quantity: `${PROPERTY[state[2]]} after the ${state[1]}` };
   const m = from.match(/^(machine|line):([\w-]+)\.(\w+)$/);
   if (!m) return {};
   const prop = PROPERTY[m[3]];
@@ -94,7 +110,8 @@ export function factClaims(slug: string, episode: string, facts: Fact[]) {
         .filter(Boolean)
         .join(", ");
       const q = /^\d/.test(f.show!) ? (QUANTITY[f.id.split("_").pop()!] ?? path.quantity) : undefined;
-      const words = q ? `${q} ${f.show}` : f.show!;
+      // a figure that already says what it is ("101 % corrected speed") isn't named twice
+      const words = q && !f.show!.includes(q) ? `${q} ${f.show}` : f.show!;
       return {
         id: `${slug}-${f.id.replace(/_/g, "-")}`,
         text: when ? `${when}: ${words}` : words,
