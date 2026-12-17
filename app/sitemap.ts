@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articles().map((a) => `/insights/articles/${a.slug}`),
     "/about",
     "/contact",
+    "/search",
     legalPaths.uploader,
     legalPaths.privacy,
     legalPaths.terms,

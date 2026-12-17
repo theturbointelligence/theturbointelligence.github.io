@@ -11,7 +11,7 @@
     "check": "tsx scripts/check-claims.ts && tsx scripts/check-media.ts",
     "prebuild": "npm run check",
     "build": "next build",
-    "postbuild": "tsx scripts/flatten-segments.ts && tsx scripts/check-public.ts",
+    "postbuild": "tsx scripts/flatten-segments.ts && tsx scripts/build-search.ts && tsx scripts/check-public.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
