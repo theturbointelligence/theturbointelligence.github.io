@@ -1,0 +1,116 @@
+---
+title: "Reading a turbojet compressor's map: speed lines, surge, choke and the operating line"
+description: How a turbojet's compressor map is read, what its speed lines, contours and limits say, and why the engine's shared shaft and nozzle put its operating points on one line - with a solved small turbojet as the example.
+kind: article
+date: 2026-12-17
+summary: A turbojet compressor's map, read through a solved small turbojet - its speed lines and contours, how its limits were found, and why the shaft and the nozzle put the engine on one operating line, close to choke.
+video: turbojet-case
+products: [atx]
+solutions: [turbomachinery-design]
+layers: [simulation, design]
+---
+
+A compressor's map says where it can run, how well it runs there, and how close it comes to its limits. In a turbojet
+the compressor has no say in where it runs: the turbine on its shaft and the nozzle behind them decide. This article
+reads the solved map of the compressor in [the turbojet case](/insights/articles/turbojet-mission-choke-governs), and
+compares it with the maps of [a turbocharger](/insights/articles/reading-a-compressor-map) and
+[a gas turbine](/insights/articles/reading-a-gas-turbine-compressor-map).
+
+## What the compressor does
+
+The video's cutaway shows the general arrangement of a turbojet with axial stages. The compressor solved in the case
+is a single radial stage that does the same work. Its rotor does work on the air by changing its swirl, and the work
+on each kilogram is the blade speed multiplied by that change, the Euler turbomachinery relation in words. A faster
+rotor does more work on the same flow, so the pressure ratio rises steeply with shaft speed. Behind the rotor the flow
+is slowed, turning velocity into pressure; slowed too quickly against a rising pressure, it separates.
+
+At the design point, sea-level air at rest with the shaft at full design speed, the compressor takes in <Claim id="turbojet-case-design-flow" /> of air and works at <Claim id="turbojet-case-pr" />. The shaft turns at <Claim id="turbojet-case-design-rpm" />, and the compressor runs at <Claim id="turbojet-case-c-eta" />.
+
+## The speed lines
+
+<Figure id="tj-map-lines" showAlt />
+
+- **The horizontal axis** is the air flow, as a share of the design flow.
+- **The vertical axis** is the pressure ratio, outlet pressure over inlet pressure.
+- **Each speed line** holds the shaft speed constant, as a share of design speed, from half speed to above full
+  speed. Along a line, a higher back pressure gives less flow and a higher pressure ratio.
+
+The faster lines sit higher and further right, as the Euler relation requires, and they spread apart as the speed
+rises: each step in speed adds more pressure ratio than the one before. Maps are usually drawn in corrected quantities, the
+speed and the flow scaled for the inlet air's temperature and pressure, so that one map serves at any altitude and
+in any weather.
+
+## The contours
+
+The contours join points of equal efficiency, the share of the compressor's work that becomes useful pressure rise.
+They are interpolated between the model's solved points, so a contour is only as good as the points around it.
+
+On each line of this map the efficiency is highest over the lower-flow part, and falls steeply towards the high-flow
+end. That is where this radial compressor and the gas turbine's axial one part company: on
+[the gas turbine's map](/insights/articles/reading-a-gas-turbine-compressor-map) the best efficiency lay close to the
+choke edge.
+
+## Surge and choke, and how they were found
+
+<Figure id="tj-map-limits" showAlt />
+
+- **Surge** is the flow reversal at the compressor's stability limit: the blades stall, and the pressure built up
+  behind them drives the flow backwards. Each line ends on the left at the surge line.
+- **Choke** is the flow limit reached when the narrowest passage runs at the speed of sound. Each line falls steeply
+  on the right; beyond that, a lower back pressure yields almost no further flow, only a lower pressure ratio and
+  efficiency.
+
+Read how a map's surge line was obtained before trusting a margin measured to it. Here the model flags where each line
+reaches its stability limit, and the surge line joins those flags. In the gas turbine case it was read from the solved
+lines instead, where each line, past its peak, reaches its lowest pressure ratio.
+
+## The design point
+
+<Figure id="tj-design-point" showAlt />
+
+The ring marks the design point: <Claim id="turbojet-case-pr" />, the full design flow, on the full-speed line. It
+sits towards that line's high-flow end, to the right of its best efficiency and not far from its choke edge. The design
+point fixes the size of the compressor; every other condition the engine meets follows from that choice.
+
+## The operating line
+
+<Still episode="turbojet-case" frame="frame-440" />
+
+A turbojet does not choose its operating point freely. The compressor and the turbine share a shaft and pass the same
+flow, and the nozzle sets the pressure behind the turbine. Together these conditions leave one point on each speed
+line, and the points join into one operating line. Each dot is a point the model solved on it, from ground idle at <Claim id="turbojet-case-idle-speed" /> to take-off at <Claim id="turbojet-case-to-speed" />, where the compressor works at <Claim id="turbojet-case-to-pr" />.
+
+The line climbs the map with shaft speed, and runs on the high-flow side of each line's best efficiency, towards
+choke. Along it the compressor holds close to its design efficiency, at take-off and at ground idle alike: <Claim id="turbojet-case-to-eta" />.
+
+## Reading the margins
+
+<Still episode="turbojet-case" frame="frame-580" />
+
+Surge margin is the share by which the flow could fall, at constant speed, before surge. Choke margin is the share by
+which it could still rise before choke. Read along the operating line, the two move in opposite directions.
+
+The surge margin narrows as the throttle comes back, from <Claim id="turbojet-case-to-surge" /> at take-off and <Claim id="turbojet-case-cruise-surge" /> at cruise to <Claim id="turbojet-case-idle-surge" /> at ground idle, and it stays wide throughout. The choke margin does the opposite: from <Claim id="turbojet-case-idle-choke" /> at ground idle, it closes to <Claim id="turbojet-case-to-choke" /> at take-off. Choke, not surge, is the limit this compressor meets, and at turbine temperatures above take-off's the model places it beyond its solved map, towards choke.
+
+On a fixed-speed gas turbine the weather moves the operating point; on a turbojet the throttle moves it along its
+line. The map is read the same way in both: where the point is, and which limit it approaches.
+
+## The turbine's map
+
+<Figure id="tj-turbine-map" showAlt />
+
+The turbine's map plots the gas flow against the expansion ratio. Its speed lines lie close together: the flow it
+passes depends mainly on the expansion ratio, and rises towards a limit. So the turbine and the nozzle set how much
+flow the engine can swallow, and with it where the compressor's points fall. A turbine and nozzle that passed more
+flow would move the operating line away from surge and further towards choke; one that passed less would move it the
+other way. That holds in general; the case solved one turbine and one nozzle.
+
+## Solved, not drawn
+
+A map is only as good as the points behind it. In the case, the engine's network was built in [ATX](/products/atx)
+from a turbojet template and its design point solved; the compressor and the turbine were each designed at meanline
+level for that duty, a model that represents each blade row by its mean streamline, and their maps solved across their
+speed ranges; the operating line was then solved at each mission point. The model is simplified: it treats the
+combustor as a heater on air and omits turbine cooling, bleeds and intake losses, and it settles the line only near the
+top of the speed range. The [video](/insights/videos/turbojet-case) builds the map one layer at a time: the axes, the
+speed lines, the contours, the surge line, the choke edge, the design point and the operating line.
